@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@source "../index.html";
+
+@theme {
+  --color-cream: #f7eae4;
+  --color-cream-2: #f3e5de;
+  --color-ink: #1d1a18;
+  --color-mute: #8d817b;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { background: var(--color-cream); }
+  body {
+    background:
+      radial-gradient(120% 60% at 50% 0%, #fbf1ec 0%, transparent 60%),
+      linear-gradient(180deg, #f7eae4 0%, #f5e7e1 50%, #f7ebe6 100%);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Feathered edges so the chrome letters melt into the page */
+  .feather {
+    -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%);
+            mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%);
+  }
+
+  .feather-x {
+    -webkit-mask-image: radial-gradient(ellipse 58% 80% at 50% 55%, #000 80%, transparent 100%);
+            mask-image: radial-gradient(ellipse 58% 80% at 50% 55%, #000 80%, transparent 100%);
+  }
+
+  /* Soft glow behind the highlighted hero line */
+  .glow-line {
+    background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.55) 60%, transparent);
+  }
+
+  /* Thin luminous arc under the hero */
+  .hero-arc {
+    background: radial-gradient(50% 100% at 50% 100%, transparent 98.6%, rgba(255,255,255,.95) 99.4%, transparent 100%);
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.9));
+  }
+
+  .play-btn {
+    border: 2px solid rgba(255,255,255,.9);
+    background: rgba(40,30,25,.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* Ring cut out of the reference image (assets/img/ring.png, transparent background) */
+  .ring-btn {
+    background: url("../img/ring.png") center / contain no-repeat;
+  }
+
+  /* Rotating 3D photo carousel (driven by assets/js/carousel.js) */
+  .carousel {
+    --w: 120px;
+    --h: 170px;
+    position: relative;
+    height: calc(var(--h) + 90px);
+    perspective: 600px; /* JS sets the final value from the ring radius */
+    perspective-origin: 50% calc(30px + var(--h) / 2);
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+  .carousel:active { cursor: grabbing; }
+  .carousel:focus-visible { outline: 1px solid var(--color-mute); outline-offset: 4px; }
+  @media (min-width: 640px)  { .carousel { --w: 170px; --h: 240px; } }
+  @media (min-width: 1024px) { .carousel { --w: 215px; --h: 300px; } }
+
+  .carousel-ring {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 0;
+    height: var(--h);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .carousel-item {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    transform-style: preserve-3d;
+  }
+  /* Each photo is cut into thin vertical strips that follow the cylinder,
+     so the panel itself bends and its top and bottom edges curve. */
+  .carousel-strip {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background-image: var(--bw);
+    background-repeat: no-repeat;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .carousel-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    background-image: var(--color);
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+  .carousel-item.is-front .carousel-strip::after { opacity: 1; }
+
+  /* Short, faded mirror of each photo, like the reference */
+  .carousel-mirror {
+    pointer-events: none;
+    opacity: .45;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 88%, #000);
+            mask-image: linear-gradient(to bottom, transparent 88%, #000);
+  }
+}
