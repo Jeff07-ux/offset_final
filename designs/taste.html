@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET | Film, Photography and Web Design for Real Estate</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    /* Design read: agency landing for real estate and hospitality buyers, premium editorial language.
+       Dials: DESIGN_VARIANCE 8, MOTION_INTENSITY 6, VISUAL_DENSITY 3.
+       Brand palette (cream, chrome, ink) and type (Playfair Display + DM Sans) are pinned by the existing site.
+       Light theme only, locked to the approved brand. Radius system: all-sharp, except circular play controls. */
+    :root {
+      --cream: #f7eae4;
+      --cream-deep: #efddd4;
+      --ink: #1d1a18;
+      --ink-soft: #4b423d;
+      --mute: #766a64;
+      --line: #e0cec6;
+      --sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --serif: "Playfair Display", ui-serif, Georgia, serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --pad: clamp(16px, 4.5vw, 64px);
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--cream); }
+    body {
+      margin: 0; overflow-x: hidden; color: var(--ink);
+      font: 400 17px/1.6 var(--sans);
+      background: radial-gradient(70% 45% at 78% 8%, #fdf5f1 0%, transparent 70%), var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ink); color: var(--cream); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ---------- Nav (single line, 68px) ---------- */
+    .nav { position: sticky; top: 0; z-index: 30; height: 68px; background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 24px; }
+    .brand { font: 500 16px/1 var(--serif); letter-spacing: .3em; text-decoration: none; }
+    .nav ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+    .nav ul a { text-decoration: none; color: var(--ink-soft); transition: color .3s; }
+    .nav ul a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      padding: 14px 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream);
+      font: 500 14px/1 var(--sans); text-decoration: none; transition: background .35s var(--ease), color .35s var(--ease), transform .2s;
+    }
+    .btn:hover { background: transparent; color: var(--ink); }
+    .btn:active { transform: translateY(1px) scale(.98); }
+    .btn i { font-size: 16px; transition: transform .4s var(--ease); }
+    .btn:hover i { transform: translateX(3px); }
+    .nav .btn { padding: 11px 18px; }
+    @media (max-width: 767px) { .nav ul { display: none; } }
+
+    /* ---------- Hero: asymmetric split ---------- */
+    .hero { min-height: calc(100dvh - 68px); display: grid; align-items: center; padding: 24px 0 48px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; width: 100%; }
+    .hero h1 { margin: 0; font: 400 clamp(40px, 5.2vw, 76px)/1.06 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+    .hero h1 em { font-style: italic; padding-bottom: .06em; }
+    .hero h1 .soft { color: var(--mute); }
+    .hero p { margin: 28px 0 36px; max-width: 34ch; color: var(--ink-soft); font-size: 18px; }
+    .hero-art { position: relative; }
+    .hero-art img {
+      width: 100%; user-select: none;
+      -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%);
+              mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%);
+    }
+    .hero-art::after { /* soft floor light under the chrome */
+      content: ""; position: absolute; left: 10%; right: 10%; bottom: 6%; height: 40px; z-index: -1;
+      background: radial-gradient(closest-side, rgba(255,255,255,.95), transparent); filter: blur(6px);
+    }
+    @media (max-width: 767px) {
+      .hero { min-height: auto; padding-top: 8px; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero-art { order: -1; margin: 0 -8%; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .hero h1, .js .hero p, .js .hero .btn { animation: rise 1.1s var(--ease) both; }
+      .js .hero p { animation-delay: .12s; }
+      .js .hero .btn { animation-delay: .22s; }
+      .js .hero-art img { animation: settle 1.6s var(--ease) both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+      @keyframes settle { from { opacity: 0; transform: translateY(30px) scale(.96) rotate(-1.5deg); filter: blur(8px); } }
+    }
+
+    /* ---------- Services marquee (the one marquee on the page) ---------- */
+    .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; }
+    .marquee-track { display: flex; width: max-content; gap: 56px; padding-right: 56px; font: italic 400 clamp(24px, 2.6vw, 36px)/1 var(--serif); color: var(--ink-soft); }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 56px; white-space: nowrap; }
+    .marquee-track span::after { content: ""; width: 26px; height: 26px; background: url("../assets/img/ring.png") center / contain no-repeat; }
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee-track { animation: slide 38s linear infinite; }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      @keyframes slide { to { transform: translateX(-50%); } }
+    }
+
+    /* ---------- Disciplines: bento trio ---------- */
+    .disciplines { padding: clamp(80px, 10vw, 140px) 0 0; }
+    .section-title { margin: 0 0 clamp(32px, 4vw, 56px); font: 400 clamp(40px, 5vw, 72px)/1.05 var(--serif); letter-spacing: -.02em; max-width: 16ch; }
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: 16px; }
+    .cell { position: relative; overflow: hidden; background: var(--cream-deep); }
+    .cell-film { grid-column: span 7; grid-row: span 2; display: grid; grid-template-rows: auto 1fr; }
+    .cell-film .media { position: relative; }
+    .cell-film .media img { width: 100%; aspect-ratio: 738 / 560; object-fit: cover; object-position: center 40%; }
+    .cell-photo { grid-column: span 5; }
+    .cell-web { grid-column: span 5; background: linear-gradient(160deg, #fbf3ef, var(--cream-deep)); }
+    .cell-body { padding: clamp(22px, 2.4vw, 36px); }
+    .cell h3 { margin: 0 0 10px; font: 400 clamp(28px, 2.6vw, 38px)/1.1 var(--serif); letter-spacing: -.01em; }
+    .cell p { margin: 0; max-width: 46ch; color: var(--ink-soft); font-size: 16px; }
+    .cell .link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 500; font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .cell .link i { transition: transform .4s var(--ease); }
+    .cell .link:hover i { transform: translateX(4px); }
+    .cell-photo .thumb { display: grid; grid-template-columns: repeat(3, 1fr); height: 190px; }
+    .cell-photo .thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .8s var(--ease); }
+    .cell-photo:hover .thumb img { filter: none; }
+    .cell-web img { width: 82%; margin: 8px auto 0; }
+    .play {
+      position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; aspect-ratio: 1;
+      border-radius: 50%; border: 2px solid rgba(255,255,255,.92); background: rgba(40,30,25,.22); color: #fff; cursor: pointer;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform .45s var(--ease), background .3s;
+    }
+    .play:hover { transform: translate(-50%, -50%) scale(1.08); background: rgba(40,30,25,.4); }
+    .play:active { transform: translate(-50%, -50%) scale(.98); }
+    .play i { font-size: 1.6em; margin-left: 6%; }
+    .cell-film .play { left: 51.8%; top: 52%; width: 15%; font-size: clamp(14px, 1.4vw, 20px); }
+    @media (max-width: 767px) {
+      .bento { grid-template-columns: 1fr; }
+      .cell-film, .cell-photo, .cell-web { grid-column: auto; grid-row: auto; }
+    }
+
+    /* ---------- Film feature: full-bleed villa ---------- */
+    .feature { position: relative; margin-top: clamp(80px, 10vw, 140px); }
+    .feature img { width: 100%; height: min(72vh, 640px); object-fit: cover; object-position: center 58%; }
+    .feature .play { left: 50%; top: 50%; width: clamp(64px, 7vw, 104px); font-size: clamp(16px, 1.6vw, 24px); }
+    .feature-copy { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+    .feature-copy h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 52px)/1.1 var(--serif); letter-spacing: -.015em; }
+    .feature-copy p { margin: 14px 0 0; max-width: 62ch; color: var(--ink-soft); }
+
+    /* ---------- Photography: accordion strips ---------- */
+    .gallery { padding: clamp(80px, 10vw, 140px) 0 0; }
+    .gallery p.lead { margin: -24px 0 40px; max-width: 58ch; color: var(--ink-soft); }
+    .strips { display: flex; gap: 10px; height: clamp(320px, 44vw, 520px); margin: 0; padding: 0; list-style: none; }
+    .strips li { position: relative; flex: 1; min-width: 0; overflow: hidden; transition: flex 1s var(--ease); cursor: pointer; }
+    .strips li.is-open { flex: 3.2; }
+    .strips img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.02); transition: filter 1s var(--ease), transform 1.4s var(--ease); }
+    .strips li.is-open img { filter: none; transform: scale(1.02); }
+    .strips button { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; }
+    .strips button:focus-visible { outline-offset: -4px; }
+    .strip-cap { margin: 14px 0 0; font-size: 14px; color: var(--mute); min-height: 1.6em; }
+    @media (max-width: 767px) {
+      .strips { flex-direction: column; height: auto; }
+      .strips li, .strips li.is-open { flex: none; height: 220px; }
+      .strips li img { filter: none; }
+    }
+
+    /* ---------- Web: manifesto close ---------- */
+    .closing { padding: clamp(96px, 12vw, 176px) 0 clamp(40px, 5vw, 64px); text-align: center; }
+    .closing h2 { margin: 0; font: 400 clamp(52px, 9vw, 128px)/1 var(--serif); letter-spacing: -.03em; }
+    .closing h2 em { font-style: italic; color: var(--mute); }
+    .closing p { margin: 28px auto 0; max-width: 64ch; color: var(--ink-soft); }
+    .closing img { width: min(100%, 820px); margin: clamp(40px, 5vw, 72px) auto 0;
+      -webkit-mask-image: radial-gradient(ellipse 58% 80% at 50% 55%, #000 80%, transparent 100%);
+              mask-image: radial-gradient(ellipse 58% 80% at 50% 55%, #000 80%, transparent 100%); }
+    .closing .btn { margin-top: 40px; }
+
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-size: 14px; color: var(--mute); }
+
+    /* ---------- Scroll reveal (IntersectionObserver; visible by default without JS) ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
+      .js [data-reveal].is-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="OFFSET home">OFFSET</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#film">Film</a></li>
+          <li><a href="#photography">Photography</a></li>
+          <li><a href="#web">Web design</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#work">See our work <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title"><span class="soft">We aim to help your</span> <em>business thrive</em> <span class="soft">in the real estate market.</span></h1>
+          <p>Film production, photography and web design for real estate and hospitality brands.</p>
+          <a class="btn" href="#work">See our work <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="hero-art">
+          <img src="../assets/img/offset-letters.webp" alt="OFFSET in polished chrome letters" width="885" height="690" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Services: Film Production, Photography, Web Design, SEO, Visibility, Branding, Design">
+      <div class="marquee-track" aria-hidden="true">
+        <span>Film Production</span><span>Photography</span><span>Web Design</span><span>SEO</span><span>Visibility</span><span>Branding</span><span>Design</span>
+        <span>Film Production</span><span>Photography</span><span>Web Design</span><span>SEO</span><span>Visibility</span><span>Branding</span><span>Design</span>
+      </div>
+    </div>
+
+    <section id="work" class="disciplines wrap" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title" data-reveal>A stronger digital presence, in three crafts.</h2>
+      <div class="bento">
+        <article class="cell cell-film" data-reveal>
+          <div class="media">
+            <img src="../assets/img/kitchen.webp" alt="Dark modern kitchen with warm gold cove lighting" width="738" height="651" loading="lazy" />
+            <button type="button" class="play" aria-label="Play kitchen film"><i class="ph-fill ph-play" aria-hidden="true"></i></button>
+          </div>
+          <div class="cell-body">
+            <h3>Film Production</h3>
+            <p>We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.</p>
+            <a class="link" href="#film">Watch the films <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="cell cell-photo" data-reveal style="--d:100ms">
+          <div class="thumb">
+            <img src="../assets/img/photo-2.webp" alt="" width="222" height="420" loading="lazy" />
+            <img src="../assets/img/photo-3.webp" alt="" width="432" height="450" loading="lazy" />
+            <img src="../assets/img/photo-4.webp" alt="" width="201" height="414" loading="lazy" />
+          </div>
+          <div class="cell-body">
+            <h3>Photography</h3>
+            <p>Carefully composed images that reveal the character of a space.</p>
+            <a class="link" href="#photography">View the images <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="cell cell-web" data-reveal style="--d:200ms">
+          <div class="cell-body">
+            <h3>Web Design</h3>
+            <p>Distinctive websites that bring your brand, content and customer experience together.</p>
+            <a class="link" href="#web">Read more <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <img src="../assets/img/laptop.webp" alt="" width="1170" height="216" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <section id="film" class="feature" aria-labelledby="film-title">
+      <div class="wrap" style="padding:0;max-width:none">
+        <div style="position:relative" data-reveal>
+          <img src="../assets/img/villa.webp" alt="Contemporary villa with pool and palm trees" width="1014" height="354" loading="lazy" />
+          <button type="button" class="play" aria-label="Play villa film"><i class="ph-fill ph-play" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="wrap feature-copy" data-reveal>
+        <h2 id="film-title">Cinematic property tours.</h2>
+        <p>We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.</p>
+      </div>
+    </section>
+
+    <section id="photography" class="gallery wrap" aria-labelledby="photo-title">
+      <h2 id="photo-title" class="section-title" data-reveal>Photography</h2>
+      <p class="lead" data-reveal>Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.</p>
+      <ul class="strips" data-strips data-reveal>
+        <li><img src="../assets/img/photo-1.webp" alt="Arched courtyard wall with palms" width="132" height="318" loading="lazy" /><button type="button" aria-label="Show courtyard arch"></button></li>
+        <li><img src="../assets/img/photo-2.webp" alt="Living room with tall arched windows and lanterns" width="222" height="420" loading="lazy" /><button type="button" aria-label="Show living room"></button></li>
+        <li class="is-open"><img src="../assets/img/photo-3.webp" alt="Brass pendant lights over a burnt-orange wall" width="432" height="450" loading="lazy" /><button type="button" aria-label="Show brass pendant detail" aria-pressed="true"></button></li>
+        <li><img src="../assets/img/photo-4.webp" alt="Arched loggia with sofas" width="201" height="414" loading="lazy" /><button type="button" aria-label="Show loggia"></button></li>
+        <li><img src="../assets/img/photo-5.webp" alt="Palm garden courtyard" width="120" height="312" loading="lazy" /><button type="button" aria-label="Show palm garden"></button></li>
+      </ul>
+      <p class="strip-cap" data-strip-cap aria-live="polite">Brass pendant lights over a burnt-orange wall</p>
+    </section>
+
+    <section id="web" class="closing wrap" aria-labelledby="web-title">
+      <h2 id="web-title" data-reveal>Your vision. <em>Online.</em></h2>
+      <p data-reveal>We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.</p>
+      <img data-reveal src="../assets/img/laptop.webp" alt="Closed silver laptop" width="1170" height="216" loading="lazy" />
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="brand">OFFSET</span>
+      <span>Film production, photography and web design for real estate and hospitality.</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Reveal on enter. IntersectionObserver only, no scroll listeners.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Accordion strips: hover or focus opens a strip, click pins it.
+      const strips = document.querySelector('[data-strips]');
+      const cap = document.querySelector('[data-strip-cap]');
+      const items = [...strips.children];
+      const open = (li) => {
+        items.forEach((x) => { x.classList.toggle('is-open', x === li); x.querySelector('button').setAttribute('aria-pressed', x === li); });
+        cap.textContent = li.querySelector('img').alt;
+      };
+      items.forEach((li) => {
+        li.addEventListener('pointerenter', () => open(li));
+        li.querySelector('button').addEventListener('focus', () => open(li));
+        li.querySelector('button').addEventListener('click', () => open(li));
+      });
+    })();
+  </script>
+</body>
+</html>

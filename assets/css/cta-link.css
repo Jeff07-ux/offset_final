@@ -1,0 +1,50 @@
+/* Photography CTA (index.html): a quiet editorial link instead of a filled button.
+   Serif italic label, hairline underline, thin drawn arrow. On hover the underline runs out to the
+   right and draws back in from the left while the arrow steps forward. No fill, no shadow. */
+.cta-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  margin-left: auto;
+  padding: 10px 0; /* 44px tap height without a visible box */
+  color: var(--color-ink);
+  font: italic 400 20px/1.2 var(--font-serif);
+  letter-spacing: .01em;
+  text-decoration: none;
+}
+@media (min-width: 1024px) { .cta-link { font-size: 23px; } }
+
+.cta-link-label {
+  padding-bottom: 5px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .5s cubic-bezier(.16, 1, .3, 1);
+}
+.cta-link:hover .cta-link-label {
+  background-position: 100% 100%;
+  background-size: 0 1px;
+  animation: cta-link-redraw .9s cubic-bezier(.16, 1, .3, 1) .15s forwards;
+}
+@keyframes cta-link-redraw {
+  0%   { background-position: 0 100%; background-size: 0 1px; }
+  100% { background-position: 0 100%; background-size: 100% 1px; }
+}
+
+.cta-link-arrow {
+  width: 26px;
+  height: 10px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+.cta-link:hover .cta-link-arrow { transform: translateX(6px); }
+
+.cta-link:focus-visible { outline: 1px solid var(--color-ink); outline-offset: 6px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-link-label, .cta-link-arrow { transition: none; }
+  .cta-link:hover .cta-link-label { animation: none; background-size: 100% 1px; }
+  .cta-link:hover .cta-link-arrow { transform: none; }
+}

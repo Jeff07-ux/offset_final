@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET: film, photography and web design for real estate</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!--
+    design-elevation variant. Tailwind v4 (browser build, so this page runs standalone).
+    Functional pattern: Apple-style product tiles on a 12-column grid. Each discipline is one tile with
+    one idea, one headline, one image. Scale contrast does the work: very large display type, small quiet body.
+    Perceptual pattern: the approved cream and chrome. Neutrals are a warm "sand" scale built around the
+    brand cream; ink is sand-900, secondary text sand-600. One accent: white light (the hero glow).
+    Radius: rounded-3xl on tiles, rounded-2xl on media inside them, rounded-full only on controls.
+    Shadows: tinted to the ground (shadow-sand-900/10), never black.
+    Motion: transition-colors / transform on hover, one hero entrance. Respects reduced motion.
+  -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-sand-50: #fdf7f4;
+      --color-sand-100: #fbf3ef;
+      --color-sand-200: #f7eae4;
+      --color-sand-300: #efdcd3;
+      --color-sand-400: #dcc6bc;
+      --color-sand-600: #6a5e57;
+      --color-sand-900: #1d1a18;
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+      --animate-arrive: arrive 1.4s cubic-bezier(.22,1,.36,1) both;
+      @keyframes arrive { from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(8px); } }
+    }
+    @layer base {
+      html { @apply bg-sand-200 text-sand-900 antialiased; }
+      ::selection { @apply bg-sand-900 text-sand-200; }
+      :focus-visible { @apply outline-2 outline-offset-4 outline-sand-900; }
+    }
+    @utility feather { mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%); }
+    @utility feather-x { mask-image: radial-gradient(ellipse 58% 80% at 50% 55%, #000 80%, transparent 100%); }
+    @utility glow { background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.5) 60%, transparent); }
+    @utility ring-img { background: url("../assets/img/ring.png") center / contain no-repeat; }
+    @utility play-glass { border: 2px solid rgba(255,255,255,.92); background: rgba(40,30,25,.22); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="font-sans">
+  <!-- Nav: wordmark + three real destinations. h-16, one line. -->
+  <header class="sticky top-0 z-30 bg-sand-200/85 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8" aria-label="Primary">
+      <a href="#top" class="font-serif text-base font-medium tracking-[0.3em]">OFFSET</a>
+      <ul class="flex gap-6 text-sm text-sand-600 max-sm:hidden">
+        <li><a href="#film" class="transition-colors duration-150 hover:text-sand-900">Film production</a></li>
+        <li><a href="#photography" class="transition-colors duration-150 hover:text-sand-900">Photography</a></li>
+        <li><a href="#web" class="transition-colors duration-150 hover:text-sand-900">Web design</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top" class="mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- Hero: chrome letters, then the promise at display scale -->
+    <section class="pt-8 pb-20 text-center lg:pb-28" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        <span class="sr-only">OFFSET</span>
+        <img src="../assets/img/offset-letters.webp" alt="" width="885" height="690" fetchpriority="high"
+             class="feather mx-auto w-full max-w-2xl select-none motion-safe:animate-arrive" />
+      </h1>
+      <p class="mx-auto -mt-4 max-w-4xl font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl motion-safe:animate-arrive motion-safe:[animation-delay:.2s]">
+        <span class="text-sand-600">We aim to help your</span>
+        <span class="relative isolate">business thrive<span class="glow absolute -inset-x-6 -inset-y-3 -z-10" aria-hidden="true"></span></span>
+        <span class="text-sand-600">in the real estate market.</span>
+      </p>
+    </section>
+
+    <!-- Intro: 12-col split, the positioning line + every service -->
+    <section class="grid gap-10 border-t border-sand-400 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16" aria-label="About and services">
+      <p class="text-xl leading-relaxed lg:col-span-6 lg:text-2xl">
+        We are a creative agency bringing together film production, photography and web design to give real estate and hospitality brands a stronger digital presence.
+      </p>
+      <ul class="grid grid-cols-2 content-start gap-x-8 gap-y-3 text-base lg:col-span-5 lg:col-start-8">
+        <li><a href="#film" class="font-medium underline decoration-sand-400 underline-offset-4 transition-colors duration-150 hover:decoration-sand-900">Film Production</a></li>
+        <li><a href="#photography" class="font-medium underline decoration-sand-400 underline-offset-4 transition-colors duration-150 hover:decoration-sand-900">Photography</a></li>
+        <li><a href="#web" class="font-medium underline decoration-sand-400 underline-offset-4 transition-colors duration-150 hover:decoration-sand-900">Web Design</a></li>
+        <li class="text-sand-600">SEO</li>
+        <li class="text-sand-600">Visibility</li>
+        <li class="text-sand-600">Branding</li>
+        <li class="text-sand-600">Design</li>
+      </ul>
+    </section>
+
+    <!-- Tiles -->
+    <div class="grid gap-4 lg:grid-cols-12 lg:gap-6">
+      <!-- Film: one tile, two films. Headline on top, Apple-style. -->
+      <section id="film" class="rounded-3xl bg-sand-100 p-6 shadow-xl shadow-sand-900/5 sm:p-10 lg:col-span-12 lg:p-12" aria-labelledby="film-title">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 id="film-title" class="font-serif text-5xl tracking-tight lg:text-7xl">Film Production</h2>
+          <p class="mt-5 text-lg leading-relaxed text-sand-600">We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.</p>
+        </div>
+        <div class="mt-10 grid items-end gap-4 lg:mt-14 lg:grid-cols-[738fr_1014fr] lg:gap-6">
+          <figure class="relative overflow-hidden rounded-2xl">
+            <img src="../assets/img/kitchen.webp" alt="Dark modern kitchen with warm gold cove lighting" width="738" height="651" loading="lazy" class="w-full" />
+            <button type="button" aria-label="Play kitchen film" class="play-glass absolute top-[54.5%] left-[51.8%] grid aspect-square w-[17%] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full transition-transform duration-200 ease-out hover:scale-105">
+              <svg viewBox="0 0 24 24" class="ml-[8%] w-[38%] fill-white" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+            </button>
+          </figure>
+          <div>
+            <figure class="relative overflow-hidden rounded-2xl">
+              <img src="../assets/img/villa.webp" alt="Contemporary villa with pool and palm trees" width="1014" height="354" loading="lazy" class="w-full" />
+              <button type="button" aria-label="Play villa film" class="play-glass absolute top-[57%] left-[50.3%] grid aspect-square w-[13%] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full transition-transform duration-200 ease-out hover:scale-105">
+                <svg viewBox="0 0 24 24" class="ml-[8%] w-[38%] fill-white" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+              </button>
+            </figure>
+            <a href="#film" class="group mt-6 inline-flex items-center gap-3 font-serif text-2xl italic">
+              Click <span class="ring-img inline-block size-9 transition-transform duration-500 ease-out group-hover:rotate-180"></span> for more
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photography: text tile + image tile, 5 / 7 -->
+      <section id="photography" class="grid gap-4 lg:col-span-12 lg:grid-cols-12 lg:gap-6" aria-labelledby="photo-title">
+        <div class="flex flex-col justify-between rounded-3xl bg-sand-900 p-8 text-sand-200 shadow-xl shadow-sand-900/10 sm:p-10 lg:col-span-5 lg:p-12">
+          <h2 id="photo-title" class="font-serif text-5xl tracking-tight lg:text-6xl">Photography</h2>
+          <div class="mt-16">
+            <p class="text-lg leading-relaxed text-sand-300">Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.</p>
+            <a href="#photography" class="group mt-6 inline-flex items-center gap-3 font-serif text-2xl italic">
+              Click <span class="ring-img inline-block size-9 transition-transform duration-500 ease-out group-hover:rotate-180"></span> for more
+            </a>
+          </div>
+        </div>
+        <ul class="flex items-end gap-3 overflow-x-auto rounded-3xl bg-sand-100 p-6 shadow-xl shadow-sand-900/5 sm:gap-4 sm:p-10 lg:col-span-7" aria-label="Photographs. Hover or focus a photo to see it in colour.">
+          <li class="group flex-none" tabindex="0"><img src="../assets/img/photo-1.webp" alt="Arched courtyard wall with palms" width="132" height="318" loading="lazy" class="h-56 w-auto rounded-xl grayscale transition duration-500 ease-out group-hover:grayscale-0 group-focus:grayscale-0 lg:h-72" /></li>
+          <li class="group flex-none" tabindex="0"><img src="../assets/img/photo-2.webp" alt="Living room with tall arched windows and lanterns" width="222" height="420" loading="lazy" class="h-56 w-auto rounded-xl grayscale transition duration-500 ease-out group-hover:grayscale-0 group-focus:grayscale-0 lg:h-72" /></li>
+          <li class="group flex-none" tabindex="0"><img src="../assets/img/photo-3.webp" alt="Brass pendant lights over a burnt-orange wall" width="432" height="450" loading="lazy" class="h-60 w-auto rounded-xl transition duration-500 ease-out lg:h-80" /></li>
+          <li class="group flex-none" tabindex="0"><img src="../assets/img/photo-4.webp" alt="Arched loggia with sofas" width="201" height="414" loading="lazy" class="h-56 w-auto rounded-xl grayscale transition duration-500 ease-out group-hover:grayscale-0 group-focus:grayscale-0 lg:h-72" /></li>
+          <li class="group flex-none" tabindex="0"><img src="../assets/img/photo-5.webp" alt="Palm garden courtyard" width="120" height="312" loading="lazy" class="h-56 w-auto rounded-xl grayscale transition duration-500 ease-out group-hover:grayscale-0 group-focus:grayscale-0 lg:h-72" /></li>
+        </ul>
+      </section>
+
+      <!-- Web: full-width closing tile -->
+      <section id="web" class="overflow-hidden rounded-3xl bg-gradient-to-b from-sand-50 to-sand-100 px-6 pt-14 text-center shadow-xl shadow-sand-900/5 sm:px-10 lg:col-span-12 lg:pt-20" aria-labelledby="web-title">
+        <h2 id="web-title" class="font-serif text-6xl tracking-tight sm:text-7xl lg:text-8xl">Your vision. Online.</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-sand-600">
+          We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.
+        </p>
+        <img src="../assets/img/laptop.webp" alt="Closed silver laptop" width="1170" height="216" loading="lazy" class="feather-x mx-auto mt-12 w-full max-w-3xl select-none" />
+      </section>
+    </div>
+  </main>
+
+  <footer class="mx-auto mt-16 flex max-w-7xl flex-wrap justify-between gap-4 border-t border-sand-400 px-6 py-8 text-sm text-sand-600 lg:px-8">
+    <span class="font-serif tracking-[0.3em] text-sand-900">OFFSET</span>
+    <span>Film production, photography and web design for real estate and hospitality.</span>
+  </footer>
+</body>
+</html>

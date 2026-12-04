@@ -11,11 +11,9 @@
 }
 
 @layer base {
-  html { background: var(--color-cream); }
+  html { background: #fff; }
   body {
-    background:
-      radial-gradient(120% 60% at 50% 0%, #fbf1ec 0%, transparent 60%),
-      linear-gradient(180deg, #f7eae4 0%, #f5e7e1 50%, #f7ebe6 100%);
+    background: #fff;
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }

@@ -1,0 +1,269 @@
+/* Photography ring (assets/js/ring.js): a WebGL ring of hanging prints,
+   and the full-screen gallery viewer that opens when a print is clicked.
+   Plain CSS, loaded after the Tailwind build. */
+
+.photo-ring {
+  --ring-ink: #1d1a18;
+  --ring-mute: #8d817b;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 520px;
+  max-height: min(820px, 96vh);
+  user-select: none;
+  -webkit-user-select: none;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--ring-ink);
+}
+/* The ring sits inside the section padding, like the rest of the page */
+@media (min-width: 1024px) { .photo-ring { margin-top: 8px; } }
+
+/* Photography: title on the left, paragraph on the right, call to action under the ring */
+.photo-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.photo-intro p { max-width: 440px; }
+@media (min-width: 768px) {
+  /* last baseline: the paragraph's last line sits on the title's baseline, not on the bottom of its line box */
+  .photo-intro { flex-direction: row; align-items: last baseline; justify-content: space-between; gap: 48px; }
+  /* Drop the paragraph so its last line sits level with the bottom of the title's descenders (p, g, y) */
+  .photo-intro p { max-width: 400px; position: relative; top: .7em; }
+}
+.photo-cta { justify-content: flex-end; margin-top: 18px; }
+
+.ring-canvas {
+  position: absolute;
+  inset: 0 0 36px; /* the caption gets its own strip under the prints */
+  width: 100%;
+  height: calc(100% - 36px);
+  display: block;
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page on touch screens */
+  outline: none;
+}
+.ring-canvas.is-dragging { cursor: grabbing; }
+.ring-canvas.is-pointing { cursor: pointer; }
+.ring-canvas:focus-visible { outline: 1px solid var(--ring-mute); outline-offset: 4px; }
+
+.ring-numbers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ring-numbers span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ring-mute);
+  will-change: transform, opacity;
+}
+.ring-numbers span.is-front { color: var(--ring-ink); }
+
+.ring-caption {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  pointer-events: none;
+}
+.ring-count { font-variant-numeric: tabular-nums; word-spacing: 4px; color: var(--ring-mute); }
+.ring-mask { display: block; overflow: hidden; max-width: 46vw; }
+.ring-mask > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ring-mask > span.is-rising { animation: ring-rise .9s cubic-bezier(.16,1,.3,1); }
+@keyframes ring-rise { from { transform: translateY(105%); } to { transform: none; } }
+
+.ring-front-view {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ring-ink);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility 0s linear .4s;
+}
+.ring-front-view.is-shown { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+.ring-front-view:hover { color: var(--ring-mute); }
+.ring-front-view:focus-visible { outline: 1px solid var(--ring-mute); outline-offset: 3px; }
+
+/* ---------- Gallery viewer ---------- */
+.viewer {
+  --v-ink: #1d1a18;
+  --v-mute: #8d817b;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  color: var(--v-ink);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.viewer[hidden] { display: none; }
+.viewer-bg {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+.viewer-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+.viewer-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.viewer-chrome { opacity: 0; }
+.viewer-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 32px;
+  pointer-events: none;
+}
+.viewer-head > * { pointer-events: auto; }
+.viewer-caption { display: flex; gap: 16px; align-items: baseline; min-width: 0; }
+.viewer-count { font-variant-numeric: tabular-nums; word-spacing: 4px; color: var(--v-mute); flex: none; }
+.viewer-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.viewer button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.viewer button:focus-visible { outline: 1px solid var(--v-mute); outline-offset: 3px; }
+.viewer-close {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  flex: none;
+}
+.viewer-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.4; fill: none; }
+.viewer-close:hover { color: var(--v-mute); }
+
+.viewer-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(29, 26, 24, .22) !important;
+  background: rgba(255, 255, 255, .7) !important;
+  transition: border-color .3s ease, transform .3s ease;
+}
+.viewer-arrow:hover { border-color: var(--v-ink) !important; }
+.viewer-arrow svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.4; fill: none; }
+.viewer-prev { left: 32px; }
+.viewer-next { right: 32px; }
+
+
+@media (max-width: 639px) {
+  .viewer-head { padding: 14px 16px; }
+  .viewer-arrow { width: 40px; height: 40px; margin-top: -20px; }
+  .viewer-prev { left: 10px; }
+  .viewer-next { right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-mask > span.is-rising { animation: none; }
+  .ring-front-view, .viewer-arrow { transition-duration: .01ms; }
+}
+
+
+/* ---------- Film Production: horizontal film, silent autoplay loop (assets/js/film.js) ---------- */
+.film-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1d1a18;
+}
+/* The film reaches the page's right padding (its column stops 48px earlier) */
+@media (min-width: 1024px) { .film-frame { margin-right: -48px; } }
+/* The vertical film on the left: 3:4 keeps it beside the text without towering over it */
+.film-video--vertical { aspect-ratio: 3 / 4; }
+
+/* Desktop: the vertical film fills row 1 only, so it stops at the top edge of "Click for more" (row 2).
+   The video is taken out of flow so it cannot stretch the row; the text column sets the height. */
+@media (min-width: 1024px) {
+  #film > [data-film] { grid-column: 1; grid-row: 1; }
+  #film > .film-body { grid-column: 2; grid-row: 1; padding-bottom: 24px; }
+  #film > .film-cta { grid-column: 2; grid-row: 2; margin-top: 0; }
+  #film { row-gap: 0; }
+  .film-video--vertical { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+}
+
+/* ---------- Services band: moves sideways non-stop ---------- */
+.services-band { overflow: hidden; }
+.services-track {
+  display: flex;
+  width: max-content;
+  animation: services-loop 38s linear infinite;
+}
+.services-list {
+  display: flex;
+  align-items: center;
+  gap: 2.2em;
+  padding-right: 2.2em; /* same gap across the seam between the two copies */
+  white-space: nowrap;
+}
+@keyframes services-loop { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .services-track { animation: none; width: auto; }
+  .services-list { flex-wrap: wrap; justify-content: center; white-space: normal; padding: 0 24px; gap: .5em 1em; }
+  .services-list[aria-hidden="true"] { display: none; }
+}
+
+/* Hairline rule with the chrome ring above the photography title (index.html, white page).
+   chapters.css restyles it for the black room in index-black-cta.html. */
+.chapter-rule {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 40px;
+}
+@media (min-width: 1024px) { .chapter-rule { padding: 32px 48px 56px 0; } }
+.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #e6d6cf; }
+.chapter-rule .ring-btn { width: 34px; height: 34px; flex: none; }

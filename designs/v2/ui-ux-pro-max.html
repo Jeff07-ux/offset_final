@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET | Variant B (ui-ux-pro-max)</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ui-ux-pro-max: pattern "Hero-Centric Design" + "Trust & Authority + Conversion".
+       Applied: one primary CTA intent, sticky nav CTA, video pause controls, 44px+ targets,
+       visible focus, labels above inputs, inline errors. Palette and fonts from the search (teal, Cinzel)
+       were rejected because the brand is locked: cream, ink, chrome, Playfair Display + DM Sans.
+       Radius rule: 6px on all controls and cards, images square. */
+    :root {
+      --cream: #f7eae4;
+      --cream-2: #efe0d8;
+      --ink: #1d1a18;
+      --black: #131111;
+      --mute: #6f635d;
+      --line: #dccbc2;
+      --error: #a1261b;
+      --r: 6px;
+      --sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --serif: "Playfair Display", ui-serif, Georgia, serif;
+      --pad: clamp(16px, 4.5vw, 64px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #3b6fd8; outline-offset: 2px; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--pad); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--r); border: 2px solid var(--black); background: var(--black); color: var(--cream); font: 700 15px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .18s ease, color .18s ease, transform .12s ease; }
+    .btn:hover { background: #2b2624; border-color: #2b2624; }
+    .btn:active { transform: scale(.98); }
+    .btn--ghost { background: transparent; color: var(--ink); }
+    .btn--ghost:hover { background: var(--ink); color: var(--cream); }
+    .btn--light { background: var(--cream); color: var(--black); border-color: var(--cream); }
+    .btn--light:hover { background: #fff; border-color: #fff; }
+
+    /* Sticky header with the primary CTA always in reach */
+    .top { position: sticky; top: 0; z-index: 20; background: rgba(247,234,228,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+    .top b { font: 800 19px/1 var(--serif); letter-spacing: .16em; }
+    .top nav { display: flex; gap: 8px; }
+    .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--r); font-weight: 500; font-size: 15px; text-decoration: none; }
+    .top nav a:hover { background: var(--cream-2); }
+    .top .btn { min-height: 44px; }
+
+    /* HERO: centered letters, black promise bar underneath carrying the CTA pair */
+    .hero { text-align: center; padding-top: 32px; }
+    .hero h1 { margin: 0; }
+    .hero h1 img { margin: 0 auto; width: min(620px, 92%); -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%); mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%); }
+    .hero .lede { max-width: 58ch; margin: 8px auto 0; font-size: 19px; color: #3d3532; }
+    .bar { margin-top: 48px; background: var(--black); color: var(--cream); }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 32px; }
+    .bar p { margin: 0; font: 700 clamp(24px, 3vw, 40px)/1.15 var(--serif); }
+    .bar p em { font-weight: 400; }
+    .bar .ctas { display: flex; gap: 12px; flex-shrink: 0; }
+    .bar .btn--ghost { color: var(--cream); border-color: var(--cream); }
+    .bar .btn--ghost:hover { background: var(--cream); color: var(--black); }
+
+    /* SERVICES: tile grid, 3 core tiles (with media) + 1 tile listing the rest */
+    .services { padding-block: 96px 0; }
+    .services h2, .sec-title { font: 800 clamp(36px, 4.5vw, 60px)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 40px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 24px; border-radius: var(--r); overflow: hidden; text-decoration: none; color: #fff; background: var(--black); isolation: isolate; }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .4s ease; }
+    .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(19,17,17,.85), rgba(19,17,17,0) 60%); }
+    .tile:hover img { transform: scale(1.04); }
+    .tile strong { font: 800 26px/1.1 var(--serif); }
+    .tile span { font-size: 15px; opacity: .85; margin-top: 6px; }
+    .tile--list { background: var(--cream-2); color: var(--ink); justify-content: space-between; }
+    .tile--list::after { display: none; }
+    .tile--list ul { list-style: none; margin: 0; padding: 0; font: 700 22px/1.7 var(--serif); }
+
+    /* FILM: two films side by side, each with a pause control */
+    .film { padding-block: 112px 0; }
+    .film-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: stretch; }
+    .film-grid > div:first-child { grid-row: span 2; }
+    .player { position: relative; border-radius: var(--r); overflow: hidden; background: var(--black); height: 100%; }
+    .player video { width: 100%; height: 100%; object-fit: cover; }
+    .player button { position: absolute; left: 16px; bottom: 16px; min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: var(--r); border: 0; background: rgba(19,17,17,.78); color: #fff; font: 700 14px/1 var(--sans); cursor: pointer; }
+    .player button:hover { background: var(--black); }
+    .film-copy { background: var(--black); color: var(--cream); border-radius: var(--r); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .film-copy p { margin: 0; max-width: 56ch; font-size: 18px; }
+    .film-copy .btn { align-self: flex-start; }
+
+    /* PHOTOGRAPHY: scroll-snap rail with prev/next buttons */
+    .photo { padding-block: 112px 0; }
+    .photo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+    .photo-head .sec-title { margin-bottom: 12px; }
+    .photo-head p { margin: 0; max-width: 56ch; }
+    .rail-ctrl { display: flex; gap: 8px; }
+    .rail-ctrl button { width: 48px; height: 48px; border-radius: var(--r); border: 2px solid var(--ink); background: transparent; font: 700 20px/1 var(--sans); cursor: pointer; }
+    .rail-ctrl button:hover { background: var(--ink); color: var(--cream); }
+    .rail { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 24vw, 320px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad) 16px; scrollbar-width: thin; }
+    .rail figure { margin: 0; scroll-snap-align: start; }
+    .rail img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); }
+    .rail figcaption { font-size: 15px; font-weight: 500; padding-top: 10px; }
+
+    /* WEB: black split, copy left, laptop right */
+    .web { margin-top: 112px; background: var(--black); color: var(--cream); }
+    .web .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-block: 104px; }
+    .web .sec-title { font-size: clamp(44px, 6vw, 84px); }
+    .web p { color: #d9ccc5; margin: 0 0 32px; max-width: 54ch; }
+    .web img { width: 100%; }
+
+    /* ENQUIRY: form with labels above, inline errors */
+    .enquiry { padding-block: 112px; }
+    .enquiry .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
+    .enquiry p.big { font: 400 clamp(22px, 2.4vw, 30px)/1.4 var(--serif); margin: 0; }
+    form { display: grid; gap: 20px; }
+    .field { display: grid; gap: 8px; }
+    label { font-weight: 700; font-size: 15px; }
+    input, select, textarea { font: inherit; color: var(--ink); background: #fffaf7; border: 1.5px solid #a99a92; border-radius: var(--r); padding: 12px 14px; min-height: 48px; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid #3b6fd8; outline-offset: 1px; border-color: var(--ink); }
+    textarea { min-height: 120px; resize: vertical; }
+    .hint { font-size: 14px; color: var(--mute); }
+    .err { font-size: 14px; color: var(--error); font-weight: 500; min-height: 0; }
+    [aria-invalid="true"] { border-color: var(--error); }
+    .status { font-weight: 500; }
+    footer { background: var(--black); color: #cfc1ba; font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    footer b { font: 800 16px/1 var(--serif); letter-spacing: .16em; color: var(--cream); }
+
+    @media (max-width: 960px) {
+      .top nav { display: none; }
+      .bar .wrap, .photo-head { flex-direction: column; align-items: flex-start; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .film-grid, .web .wrap, .enquiry .wrap { grid-template-columns: 1fr; }
+      .film-grid > div:first-child { grid-row: auto; max-width: 320px; aspect-ratio: 9 / 16; }
+    }
+    @media (max-width: 560px) {
+      .tiles { grid-template-columns: 1fr; }
+      .bar .ctas { flex-direction: column; width: 100%; }
+      .top .btn { padding: 0 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <b>OFFSET</b>
+      <nav aria-label="Main">
+        <a href="#film">Film</a><a href="#photography">Photography</a><a href="#web">Web design</a>
+      </nav>
+      <a class="btn" href="#enquiry">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title"><span class="sr">OFFSET</span><img src="../../assets/img/offset-letters.webp" alt="" width="885" height="690" fetchpriority="high" /></h1>
+        <p class="lede">We are a creative agency bringing together film production, photography and web design to give real estate and hospitality brands a stronger digital presence.</p>
+      </div>
+      <div class="bar">
+        <div class="wrap">
+          <p>We aim to help your business <em>thrive</em> in the real estate market.</p>
+          <div class="ctas">
+            <a class="btn btn--light" href="#enquiry">Start a project</a>
+            <a class="btn btn--ghost" href="#film">See the work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services wrap" aria-labelledby="svc-title">
+      <h2 id="svc-title">Everything a property needs to be seen.</h2>
+      <div class="tiles">
+        <a class="tile" href="#film"><img src="../../assets/img/ring/ring-05.webp" alt="" loading="lazy" /><strong>Film Production</strong><span>Property tours, brand stories, social edits</span></a>
+        <a class="tile" href="#photography"><img src="../../assets/img/ring/ring-08.webp" alt="" loading="lazy" /><strong>Photography</strong><span>Architecture, interiors, details</span></a>
+        <a class="tile" href="#web"><img src="../../assets/img/ring/ring-06.webp" alt="" loading="lazy" /><strong>Web Design</strong><span>Design, development, enquiry journeys</span></a>
+        <div class="tile tile--list"><span style="opacity:1;margin:0;font-weight:500">Also part of every project</span><ul><li>SEO</li><li>Visibility</li><li>Branding</li><li>Design</li></ul></div>
+      </div>
+    </section>
+
+    <section id="film" class="film wrap" aria-labelledby="film-title">
+      <h2 class="sec-title" id="film-title">Film Production</h2>
+      <div class="film-grid">
+        <div class="player">
+          <video src="../../assets/video/exterior-interior.mp4" poster="../../assets/video/exterior-interior-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Exterior and interior film: a villa by its pool, then its bright living rooms"></video>
+          <button type="button" data-toggle aria-pressed="false">Pause</button>
+        </div>
+        <div class="player" style="aspect-ratio:16/9;height:auto">
+          <video src="../../assets/video/offset-wresort.mp4" poster="../../assets/video/offset-wresort-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="OFFSET and W Resort film: a villa, its pool, interiors and terraces"></video>
+          <button type="button" data-toggle aria-pressed="false">Pause</button>
+        </div>
+        <div class="film-copy">
+          <p>We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.</p>
+          <a class="btn btn--light" href="#enquiry">Start a project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="photography" class="photo" aria-labelledby="photo-title">
+      <div class="wrap photo-head">
+        <div>
+          <h2 class="sec-title" id="photo-title">Photography</h2>
+          <p>Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.</p>
+        </div>
+        <div class="rail-ctrl">
+          <button type="button" data-rail="-1" aria-label="Previous photographs">&larr;</button>
+          <button type="button" data-rail="1" aria-label="Next photographs">&rarr;</button>
+        </div>
+      </div>
+      <div class="rail" tabindex="0" role="region" aria-label="Photography, scroll sideways">
+        <figure><img src="../../assets/img/ring/ring-01.webp" alt="Terracotta villa roof terrace with potted plants under a clear blue sky" loading="lazy" /><figcaption>Terracotta roof</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-02.webp" alt="Turquoise plunge pool with a straw parasol and lounge chair in a garden" loading="lazy" /><figcaption>Garden pool</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-03.webp" alt="Woven rattan floor lamp beside a pale wall and wooden shelf" loading="lazy" /><figcaption>Rattan lamp</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-04.webp" alt="Close view of a turquoise pool edge with a carved wooden step" loading="lazy" /><figcaption>Pool edge</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-05.webp" alt="Dark-tiled courtyard pool between stone walls and climbing plants" loading="lazy" /><figcaption>Courtyard pool</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-06.webp" alt="Bright living room with a blue abstract painting and soft armchairs" loading="lazy" /><figcaption>Ink canvas</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-07.webp" alt="Breakfast tray with fruit and orange juice on a grey bed" loading="lazy" /><figcaption>Breakfast tray</figcaption></figure>
+        <figure><img src="../../assets/img/ring/ring-08.webp" alt="Tall black-framed glass doors opening onto a turquoise pool" loading="lazy" /><figcaption>Glass doors</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="web" class="web" aria-labelledby="web-title">
+      <div class="wrap">
+        <div>
+          <h2 class="sec-title" id="web-title">Your vision. Online.</h2>
+          <p>We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.</p>
+          <a class="btn btn--light" href="#enquiry">Start a project</a>
+        </div>
+        <img src="../../assets/img/laptop.webp" alt="Closed silver laptop" width="1170" height="216" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="enquiry" class="enquiry" aria-labelledby="enq-title">
+      <div class="wrap">
+        <div>
+          <h2 class="sec-title" id="enq-title">Start a project</h2>
+          <p class="big">Tell us about the property and what you need. Film, photography, a website, or all three.</p>
+        </div>
+        <!-- Design preview: the form validates in the browser but is not connected to a mailbox yet. -->
+        <form novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
+            <span class="err" id="e-name"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
+            <span class="err" id="e-email"></span>
+          </div>
+          <div class="field">
+            <label for="f-need">What do you need?</label>
+            <select id="f-need" name="need">
+              <option>Film production</option><option>Photography</option><option>Web design</option><option>All three</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">About the property</label>
+            <textarea id="f-msg" name="message" aria-describedby="h-msg"></textarea>
+            <span class="hint" id="h-msg">Location, type of property and timing help us reply faster.</span>
+          </div>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><b>OFFSET</b><span>Film. Photography. Web design.</span></div></footer>
+
+  <script>
+    // Video pause controls
+    document.querySelectorAll('[data-toggle]').forEach(function (b) {
+      var v = b.previousElementSibling;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); v.removeAttribute('autoplay'); b.textContent = 'Play'; b.setAttribute('aria-pressed', 'true'); }
+      b.addEventListener('click', function () {
+        if (v.paused) { v.play(); b.textContent = 'Pause'; b.setAttribute('aria-pressed', 'false'); }
+        else { v.pause(); b.textContent = 'Play'; b.setAttribute('aria-pressed', 'true'); }
+      });
+    });
+    // Photo rail buttons
+    var rail = document.querySelector('.rail');
+    document.querySelectorAll('[data-rail]').forEach(function (b) {
+      b.addEventListener('click', function () { rail.scrollBy({ left: Number(b.dataset.rail) * rail.clientWidth * 0.8, behavior: 'smooth' }); });
+    });
+    // Inline validation
+    var form = document.querySelector('form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      [['f-name', 'e-name', 'Enter your name.'], ['f-email', 'e-email', 'Enter an email address like name@domain.com.']].forEach(function (f) {
+        var input = document.getElementById(f[0]), err = document.getElementById(f[1]);
+        var bad = !input.value.trim() || (input.type === 'email' && !/^\S+@\S+\.\S+$/.test(input.value));
+        input.setAttribute('aria-invalid', bad); err.textContent = bad ? f[2] : '';
+        if (bad && ok) { input.focus(); ok = false; }
+      });
+      form.querySelector('.status').textContent = ok ? 'Enquiry ready. This preview is not connected to a mailbox yet.' : '';
+    });
+  </script>
+</body>
+</html>

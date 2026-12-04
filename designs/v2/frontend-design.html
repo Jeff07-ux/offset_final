@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET | Variant C (frontend-design)</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Plan. Subject: a studio that films and photographs property. The one bold move: cinema black.
+       Black letterbox bands frame the films the way a screening room would, and the page closes in a
+       black room. Everything else stays quiet cream. Type: Playfair Display 900 for statements,
+       DM Sans for reading. No all-caps labels, no numbering, no eyebrows. Square corners throughout,
+       the only round shape is the brand ring on the CTA. CTA intent on this page: "Book a shoot". */
+    :root {
+      --cream: #f7eae4;
+      --cream-2: #f1e2da;
+      --ink: #1d1a18;
+      --black: #100e0e;
+      --smoke: #b9aba4;
+      --mute: #74685f;
+      --sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --serif: "Playfair Display", ui-serif, Georgia, serif;
+      --pad: clamp(20px, 5vw, 80px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--pad); }
+
+    .cta { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 28px 0 12px; background: var(--black); color: var(--cream); font: 700 16px/1 var(--sans); text-decoration: none; white-space: nowrap; transition: background .2s ease; }
+    .cta::before { content: ""; width: 36px; height: 36px; background: url("../../assets/img/ring.png") center / contain no-repeat; }
+    .cta:hover { background: #2a2523; }
+    .cta--light { background: var(--cream); color: var(--black); }
+    .cta--light:hover { background: #fff; }
+
+    .head { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .head b { font: 900 18px/1 var(--serif); letter-spacing: .18em; }
+    .head a.book { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+    /* HERO: letters and positioning on cream, then the first letterbox */
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; padding-bottom: 48px; }
+    .hero h1 { margin: 0; }
+    .hero h1 img { width: 100%; max-width: 760px; margin-left: -3%; -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%); mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 55%, transparent 98%); }
+    .hero p { margin: 0 0 32px; font-size: 20px; line-height: 1.5; max-width: 34ch; }
+    .letterbox { background: var(--black); color: var(--cream); padding-block: clamp(28px, 5vw, 72px); }
+    .letterbox .screen { position: relative; aspect-ratio: 2.39 / 1; overflow: hidden; }
+    .letterbox video { width: 100%; height: 100%; object-fit: cover; }
+    .letterbox .line { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; margin-top: 28px; }
+    .letterbox .line p { margin: 0; font: 900 clamp(28px, 3.6vw, 56px)/1.08 var(--serif); letter-spacing: -.02em; max-width: 22ch; }
+    .letterbox .line span { color: var(--smoke); font-size: 15px; max-width: 30ch; }
+
+    /* SERVICES: one typeset sentence, the services are the links */
+    .services { padding-block: clamp(80px, 10vw, 160px); }
+    .services p { margin: 0; font: 400 clamp(34px, 4.8vw, 76px)/1.12 var(--serif); letter-spacing: -.02em; max-width: 22ch; }
+    .services a { font-weight: 900; text-decoration: none; background: linear-gradient(var(--ink), var(--ink)) 0 92% / 100% 3px no-repeat; }
+    .services a:hover { background-size: 100% 0; background-color: var(--ink); color: var(--cream); }
+    .services small { display: block; margin-top: 32px; font: 500 18px/1.5 var(--sans); color: var(--mute); }
+
+    /* FILM: black room, vertical film on the left, statement on the right */
+    .film { background: var(--black); color: var(--cream); }
+    .film .wrap { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; padding-block: clamp(80px, 9vw, 140px); }
+    .film .tall { aspect-ratio: 9 / 16; overflow: hidden; }
+    .film video { width: 100%; height: 100%; object-fit: cover; }
+    .film h2 { font: 900 clamp(48px, 7vw, 112px)/.92 var(--serif); letter-spacing: -.035em; margin: 0 0 32px; }
+    .film p { margin: 0 0 40px; max-width: 46ch; color: #dccfc8; font-size: 18px; }
+
+    /* PHOTOGRAPHY: a contact sheet, prints on black mats */
+    .photo { padding-block: clamp(80px, 10vw, 160px); }
+    .photo .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+    .photo h2 { font: 900 clamp(48px, 7vw, 112px)/.92 var(--serif); letter-spacing: -.035em; margin: 0; }
+    .photo .intro p { margin: 0; max-width: 46ch; font-size: 18px; }
+    .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--black); padding: 4px; }
+    .sheet figure { margin: 0; background: var(--black); padding: 14px 14px 12px; }
+    .sheet img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s ease; }
+    .sheet figure:hover img { filter: none; }
+    .sheet figcaption { color: var(--smoke); font-size: 14px; padding-top: 10px; }
+
+    /* WEB: centered statement and the laptop, on cream */
+    .web { text-align: center; padding-bottom: clamp(80px, 9vw, 140px); }
+    .web h2 { font: 900 clamp(56px, 10vw, 168px)/.9 var(--serif); letter-spacing: -.045em; margin: 0; }
+    .web p { max-width: 62ch; margin: 32px auto 0; font-size: 18px; }
+    .web img { margin: 56px auto 0; width: min(860px, 100%); }
+
+    /* CLOSE: the black room again, one action */
+    .close { background: var(--black); color: var(--cream); }
+    .close .wrap { min-height: 80dvh; display: grid; align-content: center; gap: 40px; padding-block: 120px; }
+    .close h2 { font: 900 clamp(48px, 8vw, 136px)/.92 var(--serif); letter-spacing: -.04em; margin: 0; max-width: 14ch; }
+    .close p { margin: 0; max-width: 46ch; color: #dccfc8; font-size: 19px; }
+    .close .cta { justify-self: start; }
+    .close footer { display: flex; justify-content: space-between; border-top: 1px solid #3a3230; padding-block: 28px; font-size: 14px; color: var(--smoke); }
+    .close footer b { font: 900 15px/1 var(--serif); letter-spacing: .18em; color: var(--cream); }
+
+    @media (max-width: 900px) {
+      .hero, .film .wrap, .photo .intro { grid-template-columns: 1fr; }
+      .hero { gap: 0; }
+      .letterbox .line { flex-direction: column; }
+      .letterbox .screen { aspect-ratio: 16 / 10; }
+      .film .tall { max-width: 300px; }
+      .sheet { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <b>OFFSET</b>
+      <a class="book" href="#book">Book a shoot</a>
+    </header>
+    <section class="hero" aria-labelledby="t-hero">
+      <h1 id="t-hero"><span class="sr">OFFSET</span><img src="../../assets/img/offset-letters.webp" alt="" width="885" height="690" fetchpriority="high" /></h1>
+      <div>
+        <p>We are a creative agency bringing together film production, photography and web design to give real estate and hospitality brands a stronger digital presence.</p>
+        <a class="cta" href="#book">Book a shoot</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="letterbox" aria-label="Showreel">
+    <div class="wrap">
+      <div class="screen">
+        <video src="../../assets/video/offset-wresort.mp4" poster="../../assets/video/offset-wresort-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="OFFSET and W Resort film: a villa, its pool, interiors and terraces"></video>
+      </div>
+      <div class="line">
+        <p>We aim to help your business thrive in the real estate market.</p>
+        <span>Filmed for W Resort by OFFSET.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services wrap" aria-label="Services">
+    <p>We do <a href="#film">Film Production</a>, <a href="#photography">Photography</a> and <a href="#web">Web Design</a> under one roof.</p>
+    <small>Every project can include SEO, visibility, branding and design.</small>
+  </section>
+
+  <section id="film" class="film" aria-labelledby="t-film">
+    <div class="wrap">
+      <div class="tall">
+        <video src="../../assets/video/exterior-interior.mp4" poster="../../assets/video/exterior-interior-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Exterior and interior film: a villa by its pool, then its bright living rooms"></video>
+      </div>
+      <div>
+        <h2 id="t-film">Film Production</h2>
+        <p>We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.</p>
+        <a class="cta cta--light" href="#book">Book a shoot</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="photography" class="photo wrap" aria-labelledby="t-photo">
+    <div class="intro">
+      <h2 id="t-photo">Photography</h2>
+      <p>Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.</p>
+    </div>
+    <div class="sheet">
+      <figure><img src="../../assets/img/ring/ring-01.webp" alt="Terracotta villa roof terrace with potted plants under a clear blue sky" loading="lazy" /><figcaption>Terracotta roof</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-02.webp" alt="Turquoise plunge pool with a straw parasol and lounge chair in a garden" loading="lazy" /><figcaption>Garden pool</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-03.webp" alt="Woven rattan floor lamp beside a pale wall and wooden shelf" loading="lazy" /><figcaption>Rattan lamp</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-04.webp" alt="Close view of a turquoise pool edge with a carved wooden step" loading="lazy" /><figcaption>Pool edge</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-05.webp" alt="Dark-tiled courtyard pool between stone walls and climbing plants" loading="lazy" /><figcaption>Courtyard pool</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-06.webp" alt="Bright living room with a blue abstract painting and soft armchairs" loading="lazy" /><figcaption>Ink canvas</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-07.webp" alt="Breakfast tray with fruit and orange juice on a grey bed" loading="lazy" /><figcaption>Breakfast tray</figcaption></figure>
+      <figure><img src="../../assets/img/ring/ring-08.webp" alt="Tall black-framed glass doors opening onto a turquoise pool" loading="lazy" /><figcaption>Glass doors</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="web" class="web wrap" aria-labelledby="t-web">
+    <h2 id="t-web">Your vision. Online.</h2>
+    <p>We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.</p>
+    <img src="../../assets/img/laptop.webp" alt="Closed silver laptop" width="1170" height="216" loading="lazy" />
+  </section>
+
+  <section id="book" class="close" aria-labelledby="t-book">
+    <div class="wrap">
+      <h2 id="t-book">Your property, on screen.</h2>
+      <p>Tell us where it is and what it needs. We plan the film, the photographs and the website together.</p>
+      <!-- TODO: point at the real booking address or form once OFFSET supplies it. -->
+      <a class="cta cta--light" href="#book">Book a shoot</a>
+    </div>
+    <div class="wrap"><footer><b>OFFSET</b><span>Film. Photography. Web design.</span></footer></div>
+  </section>
+</body>
+</html>

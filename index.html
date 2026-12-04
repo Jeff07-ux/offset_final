@@ -9,7 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="assets/css/ring.css?v=12" />
+  <link rel="stylesheet" href="assets/css/cta-link.css?v=1" />
+  <link rel="preload" as="image" href="assets/img/ring/ring-03.webp" />
 </head>
 <body class="font-sans overflow-x-hidden">
   <div class="relative mx-auto max-w-[1440px]">
@@ -29,7 +32,7 @@
 
         <h1 data-intro="0" class="order-1 lg:order-2">
           <span class="sr-only">OFFSET</span>
-          <span data-depth="0.22" data-hero-letters class="block">
+          <span class="block">
             <img data-tilt src="assets/img/offset-letters.webp" alt="" class="feather mx-auto w-full max-w-[600px] select-none" width="885" height="690" />
           </span>
         </h1>
@@ -46,65 +49,93 @@
       <div data-depth="0.35" class="hero-arc pointer-events-none absolute inset-x-[-6%] bottom-0 hidden h-28 opacity-70 lg:block" aria-hidden="true"></div>
     </header>
 
-    <!-- SERVICES STRIP -->
-    <nav aria-label="Services" class="relative border-t border-[#e6d6cf] px-6 py-5 sm:px-10 lg:px-16">
-      <ul data-strip class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.28em] text-ink lg:justify-between lg:gap-0 lg:text-[13px]">
-        <li><a href="#film" class="hover:text-mute">Film Production</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="#photography" class="hover:text-mute">Photography</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="#web" class="hover:text-mute">Web Design</a></li>
-        <li aria-hidden="true">/</li>
-        <li>SEO</li>
-        <li aria-hidden="true">/</li>
-        <li>Visibility</li>
-        <li aria-hidden="true">/</li>
-        <li>Branding</li>
-        <li aria-hidden="true">/</li>
-        <li>Design</li>
-      </ul>
-    </nav>
+    <!-- SERVICES STRIP: a plain-text band that scrolls sideways non-stop, never pauses (the second list is a copy for the loop) -->
+    <div role="region" aria-label="Services" class="services-band relative border-t border-[#e6d6cf] py-5 text-[11px] font-medium uppercase tracking-[0.28em] text-ink lg:text-[13px]">
+      <div class="services-track">
+        <ul class="services-list">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+        <ul class="services-list" aria-hidden="true">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+      </div>
+    </div>
 
     <main>
       <!-- FILM PRODUCTION -->
       <section id="film" class="grid gap-8 px-6 pt-6 sm:px-10 lg:grid-cols-[minmax(0,500px)_1fr] lg:gap-16 lg:px-16 lg:pr-28">
-        <div data-wipe="up" class="relative order-2 overflow-hidden lg:order-1">
-          <img src="assets/img/kitchen.webp" alt="Dark modern kitchen with warm gold cove lighting" class="aspect-[246/217] w-full object-cover" width="738" height="651" loading="lazy" />
-          <button type="button" class="play-btn absolute left-[51.8%] top-[54.5%] grid aspect-square w-[17%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition hover:scale-105" aria-label="Play kitchen film">
-            <svg viewBox="0 0 24 24" class="ml-[8%] w-[38%] fill-white"><path d="M7 4.5v15l13-7.5z" /></svg>
-          </button>
+        <div data-wipe="up" class="relative order-2 overflow-hidden lg:order-1" data-film>
+          <video class="film-video film-video--vertical" src="assets/video/exterior-interior.mp4" poster="assets/video/exterior-interior-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Exterior and interior film: a villa by its pool, then its bright living rooms"></video>
         </div>
 
-        <div class="order-1 lg:order-2">
+        <div class="film-body order-1 lg:order-2">
           <h2 data-light class="font-serif text-[25px] uppercase leading-none tracking-[0.12em] sm:text-[40px] sm:tracking-[0.18em] lg:text-[48px]">Film Production</h2>
           <p data-reveal class="mt-5 max-w-[540px] text-[15px] leading-[1.5] lg:text-[17px]">
             We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.
           </p>
-          <div data-wipe="left" class="relative mt-6 overflow-hidden">
-            <img src="assets/img/villa.webp" alt="Contemporary villa with pool and palm trees" class="aspect-[338/118] w-full object-cover" width="1014" height="354" loading="lazy" />
-            <button type="button" class="play-btn absolute left-[50.3%] top-[57%] grid aspect-square w-[13%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition hover:scale-105" aria-label="Play villa film">
-              <svg viewBox="0 0 24 24" class="ml-[8%] w-[38%] fill-white"><path d="M7 4.5v15l13-7.5z" /></svg>
-            </button>
+          <div data-wipe="left" class="film-frame relative mt-6 overflow-hidden" data-film>
+            <video class="film-video" src="assets/video/offset-wresort.mp4" poster="assets/video/offset-wresort-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="OFFSET and W Resort film: a villa, its pool, interiors and terraces"></video>
           </div>
-          <a data-reveal href="#film" class="mt-6 flex items-center justify-center gap-4 font-serif text-xl italic lg:text-[26px]">
-            Click <span class="ring-btn inline-block size-8 rounded-full lg:size-9"></span> for more
-          </a>
         </div>
+        <!-- Own grid row on desktop, so the vertical film on the left ends right at this link's top edge (ring.css) -->
+        <a data-reveal href="#film" class="film-cta order-1 mt-6 flex items-center justify-center gap-4 font-serif text-xl italic lg:text-[26px]">
+          Click <span class="ring-btn inline-block size-8 rounded-full lg:size-9"></span> for more
+        </a>
       </section>
 
       <!-- PHOTOGRAPHY -->
-      <section id="photography" class="mt-12 grid items-center gap-10 px-6 sm:px-10 lg:mt-6 lg:grid-cols-[380px_1fr] lg:gap-6 lg:px-16 lg:pr-24">
-        <div>
+      <section id="photography" class="photo-section mt-12 px-6 sm:px-10 lg:mt-6 lg:px-16">
+        <div class="chapter-rule" aria-hidden="true"><span class="ring-btn"></span></div>
+
+        <!-- Title on the left, paragraph on the right -->
+        <div class="photo-intro">
           <h2 data-light class="font-serif text-[44px] leading-none tracking-[-0.01em] lg:text-[62px]">Photography</h2>
-          <p data-reveal class="mt-5 max-w-[280px] text-[15px] leading-[1.5] lg:text-[17px]">
+          <p data-reveal class="text-[15px] leading-[1.5] lg:text-[17px]">
             Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.
           </p>
-          <a data-reveal href="#photography" class="mt-6 flex items-center gap-4 font-serif text-xl italic lg:text-[26px]">
-            Click <span class="ring-btn inline-block size-8 rounded-full lg:size-9"></span> for more
-          </a>
         </div>
 
-        <div data-reveal="scale" class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photography gallery. Scroll, drag or use arrow keys to rotate.">
+        <!-- 3D ring of hanging prints (assets/js/ring.js). Clicking a print opens the full-screen gallery. -->
+        <div data-reveal="scale" class="photo-ring" data-ring-gallery>
+          <canvas class="ring-canvas" tabindex="0" aria-label="A ring of photographs. Scroll or drag to turn it, drag down to tilt it, left and right arrows turn it, Enter opens the front photograph in the gallery."></canvas>
+          <div class="ring-numbers" aria-hidden="true"></div>
+          <button type="button" class="ring-front-view">Front view</button>
+          <p class="ring-caption" aria-live="polite"><span class="ring-count"></span><span class="ring-mask"><span class="ring-title"></span></span></p>
+        </div>
+
+        <!-- Call to action under the ring, bottom right -->
+        <a data-reveal href="#photography" class="photo-cta cta-link">
+          <span class="cta-link-label">See more photos</span><svg class="cta-link-arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h25M21 1l4 4-4 4" /></svg>
+        </a>
+
+        <!-- Previous CSS carousel: hidden. ring.js shows it again only if WebGL2 is unavailable. -->
+        <div hidden data-reveal="scale" class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photography gallery. Scroll, drag or use arrow keys to rotate.">
           <div class="carousel-ring" data-ring>
             <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Brass pendant lights over a burnt-orange wall" draggable="false" /></figure>
             <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Arched living room" draggable="false" /></figure>
@@ -125,8 +156,9 @@
       </section>
     </main>
   </div>
-  <script src="assets/js/carousel.js" defer></script>
+  <script src="assets/js/ring.js?v=10" defer></script>
+  <script src="assets/js/film.js?v=7" defer></script>
   <script src="assets/js/scroll-dot.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/motion.js?v=7" defer></script>
 </body>
 </html>

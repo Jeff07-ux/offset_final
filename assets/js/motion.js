@@ -1,7 +1,7 @@
 // Scroll motion for the OFFSET page.
-// - Hero: intro on load, then depth on scroll. Text, letters and the light arc move at different
-//   rates, and the chrome letters tilt gently toward the pointer.
-// - Sections: one-shot reveals (fade-rise, image wipes, strip stagger, word rise).
+// - Hero: intro on load, then depth on scroll. The text and the light arc move at different rates;
+//   the chrome OFFSET letters have no scroll effect and only tilt gently toward the pointer.
+// - Sections: one-shot reveals (fade-rise, image wipes, word rise).
 // - Signature: each section heading "lights up" from the right-edge line side as the glowing
 //   dot reaches its level, and the dot flares at that moment.
 // - Peak: the laptop lands, tilting up from flat as it scrolls into view.
@@ -19,9 +19,6 @@
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
   // ---------- Split helpers ----------
-  document.querySelectorAll('[data-strip]').forEach((ul) => {
-    [...ul.children].forEach((li, i) => li.style.setProperty('--i', i));
-  });
   document.querySelectorAll('[data-words]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
     el.setAttribute('aria-label', el.textContent.trim());
@@ -124,7 +121,6 @@
   // ---------- Scroll-linked: hero depth + laptop landing ----------
   const hero = document.querySelector('header');
   const depth = [...document.querySelectorAll('[data-depth]')].map((el) => ({ el, rate: parseFloat(el.dataset.depth) }));
-  const letters = document.querySelector('[data-hero-letters]');
   const laptop = document.querySelector('[data-laptop]');
   let heroH = 1;
   let laptopTop = 0;
@@ -150,10 +146,6 @@
       depth.forEach(({ el, rate }) => {
         el.style.translate = `0 ${(y * rate).toFixed(1)}px`;
       });
-      if (letters) {
-        const p = Math.min(1, y / heroH);
-        letters.style.scale = (1 + p * 0.08).toFixed(4);
-      }
     }
 
     // Peak: the laptop lands, from tilted flat and low to upright as it rises into view
