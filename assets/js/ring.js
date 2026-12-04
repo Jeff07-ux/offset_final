@@ -2,10 +2,10 @@
 //
 // The photographs hang by their top edges from a dotted circular rail, seen almost level.
 // Scrolling or dragging turns the ring, and the paper trails and flares with speed.
-// A vertical mouse drag (or the up and down arrows) tilts the camera until the ring is seen from above.
+// The camera stays on the front view: nothing tilts the ring (no vertical drag, no up/down arrows).
 // Clicking a print opens a full-screen gallery: the print flies to the centre of the screen,
 // filling the page; the side arrows, arrow keys and swipes change photo, and closing flies it back.
-// Nothing moves on load and nothing turns by itself: all motion answers input.
+// The ring drifts on its own (auto-turn below) and picks back up after every scroll or drag.
 //
 // Plain JavaScript and WebGL2, no libraries. If WebGL2 is missing, or the photos cannot be used
 // as textures (for example when the page is opened from file://), the old CSS carousel is shown.
@@ -905,7 +905,7 @@
     }
     const scaleX = W / canvas.getBoundingClientRect().width;
     target = press.startTarget - (dx * scaleX) / stepDistance();
-    if (!press.touch) tilt = clamp(press.startTilt + 0.28 * DEG * dy, -78 * DEG, 84 * DEG);
+    // Front view only: vertical movement never tilts the ring
     press.samples.push([performance.now(), e.clientX]);
     if (press.samples.length > 12) press.samples.shift();
     kick();
@@ -1007,8 +1007,6 @@
     switch (e.key) {
       case 'ArrowLeft': e.preventDefault(); glide(-1); break;
       case 'ArrowRight': e.preventDefault(); glide(1); break;
-      case 'ArrowUp': e.preventDefault(); tilt = clamp(tilt - 12 * DEG, -78 * DEG, 84 * DEG); kick(); break;
-      case 'ArrowDown': e.preventDefault(); tilt = clamp(tilt + 12 * DEG, -78 * DEG, 84 * DEG); kick(); break;
       case 'Enter':
       case ' ': e.preventDefault(); { const k = mod(Math.round(ringPos()), NP); openViewer(prints[k].pi, k); } break;
       default:
