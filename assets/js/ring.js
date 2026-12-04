@@ -499,20 +499,21 @@
   let glides = []; // { amount, t0, dur }
   let mode = 'wheel'; // wheel | drag
 
-  // Auto-turn: the ring drifts on its own at a slow, constant speed. Any touch, drag, wheel or key
-  // pauses it (hovering does not); it eases back in a few seconds later.
-  // Off under reduced motion.
+  // Auto-turn: the ring drifts on its own at a slow, constant speed, in the direction the visitor
+  // last turned it. A drag holds it; a sideways scroll or a key hands over for a moment. It picks up
+  // again while the ring is still coasting, so the turn never comes to a full stop (hovering does
+  // not pause it). Off under reduced motion.
   const AUTO_SPEED = 0.26; // prints per second
-  const AUTO_RESUME_MS = 3500;
-  let autoV = 0, autoPausedUntil = 0, resumeTimer = 0;
+  const AUTO_EASE = 2.4;   // how fast the drift picks back up (about 1 s)
+  let autoV = 0, autoDir = 1, autoPausedUntil = 0, resumeTimer = 0;
   function autoWanted() {
     return !reduced && !dragging && !press && !viewer.open && performance.now() > autoPausedUntil;
   }
-  function pauseAuto() {
-    autoV = 0;
-    autoPausedUntil = performance.now() + AUTO_RESUME_MS;
+  function pauseAuto(ms, dir) {
+    if (dir) autoDir = Math.sign(dir);
+    autoPausedUntil = performance.now() + ms;
     clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(kick, AUTO_RESUME_MS + 20);
+    resumeTimer = setTimeout(kick, ms + 20);
   }
   let wheelTimer = 0;
   let time = 0;
@@ -640,8 +641,8 @@
       return false;
     });
     // Auto-turn eases in (about 2 s) instead of jumping to full speed
-    autoV += ((autoWanted() ? AUTO_SPEED : 0) - autoV) * approach(1.2, dt);
-    if (autoV > 1e-5 && mode === 'wheel') target += autoV * dt;
+    autoV += ((autoWanted() ? AUTO_SPEED * autoDir : 0) - autoV) * approach(AUTO_EASE, dt);
+    if (Math.abs(autoV) > 1e-5 && mode === 'wheel') target += autoV * dt;
     if (reduced) {
       pos = goal = target; vel = 0;
     } else {
@@ -662,7 +663,7 @@
   }
 
   function isSettled() {
-    if (glides.length || dragging || autoV > 1e-4 || autoWanted()) return false;
+    if (glides.length || dragging || Math.abs(autoV) > 1e-4 || autoWanted()) return false;
     const still = Math.abs(goal - target) < 1e-4 && Math.abs(pos - goal) < 1e-4 && Math.abs(vel) < 1e-4;
     const camStill = [cam.pitch, cam.lift, cam.dist].every((s) => Math.abs(s.v) < 1e-3)
       && Math.abs(cam.pitch.x - tilt) < 1e-4;
@@ -857,13 +858,14 @@
     // vertical wheel and trackpad movement scroll the page as usual.
     if (e.ctrlKey || viewer.open || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
-    pauseAuto();
     const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1;
     const delta = e.deltaX * unit;
+    // Drift resumes as soon as the scroll stops, while the ring is still easing to its stop
+    pauseAuto(140, delta);
     if (mode !== 'wheel') { mode = 'wheel'; stiffness = 30; }
     target += delta / stepDistance();
     clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { target = Math.round(target); kick(); }, 160);
+    wheelTimer = setTimeout(() => { if (reduced) target = Math.round(target); kick(); }, 160);
     kick();
   }, { passive: false });
 
@@ -872,7 +874,6 @@
   let press = null; // { id, x, y, t0Target, t0Tilt, moved, touch, samples }
   canvas.addEventListener('pointerdown', (e) => {
     if (viewer.open || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    pauseAuto();
     press = {
       id: e.pointerId, x: e.clientX, y: e.clientY,
       startTarget: target, startTilt: tilt,
@@ -942,9 +943,12 @@
       // Go one print further if rounding would stop too close ahead of where the drag let go
       if ((r - target) * sign < 0.14 * Math.abs(speed)) r += sign;
       target = r;
+      autoDir = sign;
     } else {
       target = Math.round(target);
     }
+    // The fling coasts on the spring; the drift picks up underneath it before it settles
+    pauseAuto(Math.abs(speed) > 0.4 ? 250 : 400);
     kick();
   }
   canvas.addEventListener('pointerup', (e) => endPress(e, false));
@@ -998,7 +1002,7 @@
     kick();
   }
   canvas.addEventListener('keydown', (e) => {
-    pauseAuto();
+    pauseAuto(1000, e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0);
     if (viewer.open) return;
     switch (e.key) {
       case 'ArrowLeft': e.preventDefault(); glide(-1); break;
