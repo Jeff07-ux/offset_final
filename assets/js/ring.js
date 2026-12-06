@@ -362,8 +362,7 @@
   let numberEls = [];
 
   // ---------- Layout ----------
-  const HEIGHTS = [1]; // every print the same height
-  const PRINT_ASPECT = 0.6; // every print the same width (photos are cover-cropped to it)
+  const HEIGHTS = [1, 0.74, 0.88, 0.66, 0.82];
   const GAP = 22;
   let W = 1, H = 1, dpr = 1;
   let S = 1, H0 = 504, U = 1, D = 1;
@@ -420,7 +419,7 @@
     // Length of one set of photographs at scale 1
     let set1 = 0, printSum1 = 0;
     PHOTOS.forEach((p, i) => {
-      const w = Math.round((Math.round((504 * HEIGHTS[i % HEIGHTS.length]) / 4) * 4 * PRINT_ASPECT) / 8) * 8;
+      const w = Math.round((Math.round((504 * HEIGHTS[i % HEIGHTS.length]) / 4) * 4 * clamp(p.w / p.h, 0.5, 1.5)) / 8) * 8;
       set1 += w + GAP;
       printSum1 += w;
     });
@@ -438,7 +437,7 @@
       buildPrints(copies);
       C1 = Math.max(set1 * copies, want1);
     }
-    const w1 = prints.map((p) => Math.round((p.h1 * PRINT_ASPECT) / 8) * 8);
+    const w1 = prints.map((p) => Math.round((p.h1 * clamp(p.aspect, 0.5, 1.5)) / 8) * 8);
     const total1 = (printSum1 * NP) / N;
     H0 = 504 * S;
     U = Math.max(S, 0.68);
