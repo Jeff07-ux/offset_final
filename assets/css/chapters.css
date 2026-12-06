@@ -4,7 +4,7 @@
    The ring is recoloured for black (ring.js reads --ring-page / --ring-gl-ink / --ring-dot). */
 
 :root {
-  --room: #292722;
+  --room: #121010;
   --fade: 420px;    /* length of each white/black fade */
   --reach-t: 220px; /* the top fade starts this far up, under the end of the film section */
   --reach-b: 80px;  /* the bottom fade ends this far down, under the start of web design */
@@ -68,23 +68,23 @@
   padding: 24px 0 40px;
 }
 @media (min-width: 1024px) { .chapter-rule { padding: 32px 48px 56px 0; } }
-.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #45413a; }
+.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #3a3230; }
 .chapter-rule .ring-btn { width: 34px; height: 34px; flex: none; }
 
-#photography .photo-intro p { color: #D8D0C2; }
+#photography .photo-intro p { color: #d9ccc5; }
 #photography .photo-ring {
-  --ring-page: #292722;
-  --ring-gl-ink: #EAE5DC;
-  --ring-dot: #4f4a41;
-  --ring-ink: #EAE5DC;
-  --ring-mute: #A69D8D;
+  --ring-page: #121010;
+  --ring-gl-ink: #f7eae4;
+  --ring-dot: #4a403c;
+  --ring-ink: #f7eae4;
+  --ring-mute: #a89a93;
 }
 
 /* Photography CTA inverts: cream capsule on black */
 #photography .photo-cta.cta-premium {
   background: var(--color-cream);
-  color: #292722;
-  box-shadow: inset 0 0 0 1px rgba(41, 39, 34, .12);
+  color: #121010;
+  box-shadow: inset 0 0 0 1px rgba(18, 16, 16, .12);
 }
 #photography .photo-cta.cta-premium:hover { background: #fff; }
 #photography .photo-cta.cta-premium:focus-visible { outline-color: var(--color-cream); }

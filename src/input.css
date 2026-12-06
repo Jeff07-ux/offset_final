@@ -2,10 +2,10 @@
 @source "../index.html";
 
 @theme {
-  --color-cream: #EAE5DC;
-  --color-cream-2: #EAE5DC;
-  --color-ink: #292722;
-  --color-mute: #A69D8D;
+  --color-cream: #f7eae4;
+  --color-cream-2: #f3e5de;
+  --color-ink: #1d1a18;
+  --color-mute: #8d817b;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 }

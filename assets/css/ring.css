@@ -3,8 +3,8 @@
    Plain CSS, loaded after the Tailwind build. */
 
 .photo-ring {
-  --ring-ink: #292722;
-  --ring-mute: #A69D8D;
+  --ring-ink: #1d1a18;
+  --ring-mute: #8d817b;
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -105,8 +105,8 @@
 
 /* ---------- Gallery viewer ---------- */
 .viewer {
-  --v-ink: #292722;
-  --v-mute: #A69D8D;
+  --v-ink: #1d1a18;
+  --v-mute: #8d817b;
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -123,7 +123,7 @@
 .viewer-bg {
   position: absolute;
   inset: 0;
-  background: #F9F9F7;
+  background: #fff;
   opacity: 0;
 }
 .viewer-stage {
@@ -189,7 +189,7 @@
   height: 48px;
   margin-top: -24px;
   border-radius: 50%;
-  border: 1px solid rgba(41, 39, 34, .22) !important;
+  border: 1px solid rgba(29, 26, 24, .22) !important;
   background: rgba(255, 255, 255, .7) !important;
   transition: border-color .3s ease, transform .3s ease;
 }
@@ -218,7 +218,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: #292722;
+  background: #1d1a18;
 }
 /* The film reaches the page's right padding (its column stops 48px earlier) */
 @media (min-width: 1024px) { .film-frame { margin-right: -48px; } }
@@ -265,5 +265,5 @@
   padding: 24px 0 40px;
 }
 @media (min-width: 1024px) { .chapter-rule { padding: 32px 48px 56px 0; } }
-.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #D8D0C2; }
+.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #e6d6cf; }
 .chapter-rule .ring-btn { width: 34px; height: 34px; flex: none; }

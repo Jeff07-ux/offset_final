@@ -1,7 +1,7 @@
 /* Black accent pass for index-black.html. Same layout as index.html: only colour, weight and a closing band change.
    Black is used in three places so the page has anchors: the services band, the two "Click for more" buttons
    and the closing band. Photography and web design stay cream (the ring and the laptop are lit for cream). */
-:root { --black: #292722; }
+:root { --black: #121010; }
 
 /* Services band: black strip with bold cream type */
 .services-band { background: var(--black); color: var(--color-cream); border-top: 0; font-weight: 700; }
@@ -23,7 +23,7 @@
   transition: background .2s ease, transform .15s ease;
 }
 .photo-cta { margin-right: 0; }
-.film-cta:hover, .photo-cta:hover { background: #3a372f; }
+.film-cta:hover, .photo-cta:hover { background: #2b2624; }
 .film-cta:active, .photo-cta:active { transform: scale(.98); }
 .film-cta:focus-visible, .photo-cta:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 @media (min-width: 1024px) {
@@ -37,8 +37,8 @@
 @media (min-width: 640px) { .closing-inner { padding-inline: 40px; } }
 @media (min-width: 1024px) { .closing-inner { padding: 120px 64px 36px; } }
 .closing-line { margin: 0; max-width: 16ch; font: 700 clamp(36px, 5.6vw, 84px)/1.04 var(--font-serif); letter-spacing: -.02em; }
-.closing-line span { color: #A69D8D; }
-.closing-foot { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: baseline; margin-top: 96px; padding-top: 28px; border-top: 1px solid #45413a; font-size: 14px; color: #A69D8D; }
+.closing-line span { color: #8d817b; }
+.closing-foot { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: baseline; margin-top: 96px; padding-top: 28px; border-top: 1px solid #3a3230; font-size: 14px; color: #b9aba4; }
 .closing-foot b { font: 700 18px/1 var(--font-serif); letter-spacing: .16em; color: var(--color-cream); }
 .closing-foot ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; }
 .closing-foot a { color: inherit; text-decoration: none; }
