@@ -6,12 +6,13 @@
   --color-cream-2: #f3e5de;
   --color-ink: #1d1a18;
   --color-mute: #8d817b;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", ui-serif, Georgia, serif;
 }
 
 @layer base {
   html { background: #F9F9F7; }
+  .font-serif { font-weight: 600; }
   body {
     background: #F9F9F7;
     color: var(--color-ink);

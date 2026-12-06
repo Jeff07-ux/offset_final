@@ -6,7 +6,7 @@
 /* Services band: black strip with bold cream type */
 .services-band { background: var(--black); color: var(--color-cream); border-top: 0; font-weight: 700; }
 
-/* Headings: heavier Playfair for contrast against the thin body copy */
+/* Headings: heavier Bodoni Moda for contrast against the thin body copy */
 #film h2, #photography h2, #web h2 { font-weight: 700; }
 
 /* "Click for more" becomes a black pill; the ring stays the round mark inside it */

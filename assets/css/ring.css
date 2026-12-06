@@ -51,6 +51,7 @@
 .ring-canvas.is-pointing { cursor: pointer; }
 .ring-canvas:focus-visible { outline: 1px solid var(--ring-mute); outline-offset: 4px; }
 
+.ring-numbers, .ring-count { display: none; }
 .ring-numbers {
   position: absolute;
   inset: 0;

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<script>document.documentElement.classList.add('js')</script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET (about B: Offset) | Film, Photography &amp; Web Design for Real Estate</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7x" />
+  <link rel="stylesheet" href="assets/css/ring.css?v=12x" />
+  <link rel="stylesheet" href="assets/css/cta-link.css?v=1" />
+  <link rel="stylesheet" href="assets/css/about-variants.css?v=5" />
+  <link rel="preload" as="image" href="assets/img/ring/ring-03.webp" />
+</head>
+<body class="font-sans overflow-x-hidden">
+  <div class="relative mx-auto max-w-[1440px]">
+
+    <!-- Right-edge wave line with a glowing dot that follows the scroll (desktop, see assets/js/scroll-dot.js) -->
+    <svg data-wave class="pointer-events-none absolute right-0 top-0 hidden h-full w-[120px] lg:block" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M40 0 C 95 60, 95 180, 60 270 S 20 420, 60 560 S 110 760, 85 880 S 70 960, 80 1000" fill="none" stroke="#D8D0C2" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+    </svg>
+    <span data-wave-dot class="pointer-events-none absolute left-0 top-0 z-10 hidden size-2.5 rounded-full bg-white opacity-0 shadow-[0_0_14px_5px_rgba(255,255,255,.95),0_0_3px_1px_rgba(255,255,255,1)] will-change-transform lg:block" aria-hidden="true"></span>
+
+    <!-- ABOUT (variant B, Offset): text column on the left, three photographs hung out of line on the right; each drifts at its own rate on scroll -->
+    <header class="about ab-b" aria-label="About OFFSET">
+      <div class="ab-b__text">
+        <h1 data-intro="0" class="ab-b__mark">
+          <span class="sr-only">OFFSET</span>
+          <img data-tilt src="assets/img/offset-letters.webp" alt="" class="feather select-none" width="885" height="690" />
+        </h1>
+        <p data-intro="2" class="ab-b__lead">
+          We are a creative agency bringing together film production, photography and web design to give real estate and hospitality brands a stronger digital presence.
+        </p>
+        <p data-intro="3" class="ab-b__promise">We aim to help your business thrive in the real estate market.</p>
+      </div>
+      <div class="ab-b__frames">
+        <figure data-intro="1" data-depth="-0.02" class="ab-b__frame"><img src="assets/img/about/facade.webp" alt="Terracotta villa facade with potted trees on the terrace, under a clear blue sky" width="900" height="1602" fetchpriority="high" /></figure>
+        <figure data-intro="2" data-depth="-0.09" class="ab-b__frame"><img src="assets/img/about/pool-terrace.webp" alt="Turquoise plunge pool and sunken pool beside a straw parasol" width="900" height="1350" /></figure>
+        <figure data-intro="3" data-depth="-0.16" class="ab-b__frame"><img src="assets/img/about/courtyard.webp" alt="Dark reflecting pool beside a stone pillar and white outdoor sofas" width="900" height="1350" /></figure>
+      </div>
+    </header>
+
+    <!-- SERVICES STRIP: a plain-text band that scrolls sideways non-stop, never pauses (the second list is a copy for the loop) -->
+    <div role="region" aria-label="Services" class="services-band relative border-t border-[#D8D0C2] py-5 text-[11px] font-medium uppercase tracking-[0.28em] text-ink lg:text-[13px]">
+      <div class="services-track">
+        <ul class="services-list">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+        <ul class="services-list" aria-hidden="true">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- FILM PRODUCTION -->
+      <section id="film" class="grid gap-8 px-6 pt-6 sm:px-10 lg:grid-cols-[minmax(0,500px)_1fr] lg:gap-16 lg:px-16 lg:pr-28">
+        <div data-wipe="up" class="relative order-2 overflow-hidden lg:order-1" data-film>
+          <video class="film-video film-video--vertical" src="assets/video/exterior-interior.mp4" poster="assets/video/exterior-interior-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Exterior and interior film: a villa by its pool, then its bright living rooms"></video>
+        </div>
+
+        <div class="film-body order-1 lg:order-2">
+          <h2 data-light class="font-serif text-[25px] uppercase leading-none tracking-[0.12em] sm:text-[40px] sm:tracking-[0.18em] lg:text-[48px]">Film Production</h2>
+          <p data-reveal class="mt-5 max-w-[540px] text-[15px] leading-[1.5] lg:text-[17px]">
+            We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.
+          </p>
+          <div data-wipe="left" class="film-frame relative mt-6 overflow-hidden" data-film>
+            <video class="film-video" src="assets/video/offset-wresort.mp4" poster="assets/video/offset-wresort-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="OFFSET and W Resort film: a villa, its pool, interiors and terraces"></video>
+          </div>
+        </div>
+        <!-- Own grid row on desktop, so the vertical film on the left ends right at this link's top edge (ring.css) -->
+        <a data-reveal href="#film" class="film-cta order-1 mt-6 flex items-center justify-center gap-4 font-serif text-xl italic lg:text-[26px]">
+          Click <span class="ring-btn inline-block size-8 rounded-full lg:size-9"></span> for more
+        </a>
+      </section>
+
+      <!-- PHOTOGRAPHY -->
+      <section id="photography" class="photo-section mt-12 px-6 sm:px-10 lg:mt-6 lg:px-16">
+        <div class="chapter-rule" aria-hidden="true"><span class="ring-btn"></span></div>
+
+        <!-- Title on the left, paragraph on the right -->
+        <div class="photo-intro">
+          <h2 data-light class="font-serif text-[44px] leading-none tracking-[-0.01em] lg:text-[62px]">Photography</h2>
+          <p data-reveal class="text-[15px] leading-[1.5] lg:text-[17px]">
+            Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.
+          </p>
+        </div>
+
+        <!-- 3D ring of hanging prints (assets/js/ring.js). Clicking a print opens the full-screen gallery. -->
+        <div data-reveal="scale" class="photo-ring" data-ring-gallery>
+          <canvas class="ring-canvas" tabindex="0" aria-label="A ring of photographs. Scroll sideways or drag to turn it, left and right arrows turn it, Enter opens the front photograph in the gallery."></canvas>
+          <div class="ring-numbers" aria-hidden="true"></div>
+          <button type="button" class="ring-front-view">Front view</button>
+          <p class="ring-caption" aria-live="polite"><span class="ring-count"></span><span class="ring-mask"><span class="ring-title"></span></span></p>
+        </div>
+
+        <!-- Call to action under the ring, bottom right -->
+        <a data-reveal href="#photography" class="photo-cta cta-link">
+          <span class="cta-link-label">See more photos</span><svg class="cta-link-arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h25M21 1l4 4-4 4" /></svg>
+        </a>
+
+        <!-- Previous CSS carousel: hidden. ring.js shows it again only if WebGL2 is unavailable. -->
+        <div hidden data-reveal="scale" class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photography gallery. Scroll, drag or use arrow keys to rotate.">
+          <div class="carousel-ring" data-ring>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Brass pendant lights over a burnt-orange wall" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Arched living room" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Garden terrace" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Courtyard arch with palms" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Moroccan salon with lanterns" draggable="false" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEB DESIGN -->
+      <section id="web" class="mt-6 overflow-clip px-6 text-center sm:px-10 lg:px-16">
+        <h2 data-words class="font-serif text-[40px] leading-none tracking-[-0.02em] sm:text-[56px] lg:text-[76px]">Your vision. Online.</h2>
+        <p data-reveal class="mx-auto mt-6 max-w-[860px] text-[15px] leading-[1.5] lg:text-[17px]">
+          We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.
+        </p>
+        <img data-laptop src="assets/img/laptop.webp" alt="Closed silver laptop" class="feather-x mx-auto mt-8 w-full max-w-[780px] select-none" width="1170" height="216" loading="lazy" />
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/ring.js?v=12" defer></script>
+  <script src="assets/js/film.js?v=7" defer></script>
+  <script src="assets/js/scroll-dot.js" defer></script>
+  <script src="assets/js/motion.js?v=7" defer></script>
+</body>
+</html>
