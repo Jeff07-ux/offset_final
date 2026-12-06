@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=7" />
   <link rel="stylesheet" href="assets/css/ring.css?v=12" />
   <link rel="stylesheet" href="assets/css/cta-link.css?v=1" />
+  <link rel="stylesheet" href="assets/css/vision-variants.css?v=1" />
   <link rel="preload" as="image" href="assets/img/ring/ring-03.webp" />
 </head>
 <body class="font-sans overflow-x-hidden">
@@ -146,13 +147,57 @@
         </div>
       </section>
 
-      <!-- WEB DESIGN -->
-      <section id="web" class="mt-6 overflow-clip px-6 text-center sm:px-10 lg:px-16">
-        <h2 data-words class="font-serif text-[40px] leading-none tracking-[-0.02em] sm:text-[56px] lg:text-[76px]">Your vision. Online.</h2>
-        <p data-reveal class="mx-auto mt-6 max-w-[860px] text-[15px] leading-[1.5] lg:text-[17px]">
-          We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.
-        </p>
-        <img data-laptop src="assets/img/laptop.webp" alt="Closed silver laptop" class="feather-x mx-auto mt-8 w-full max-w-[780px] select-none" width="1170" height="216" loading="lazy" />
+      <!-- WEB DESIGN (variant C, Layers): one site gains a layer for each thing we build, as you read the list -->
+      <section id="web" class="vz vz-c" aria-labelledby="web-title">
+        <h2 id="web-title" data-words class="vz-title font-serif text-[40px] leading-none tracking-[-0.02em] sm:text-[56px] lg:text-[76px]">Your vision. Online.</h2>
+        <p data-reveal class="vz-lead">Every website we deliver is built in four layers. Each one has a job.</p>
+        <div class="vz-c__grid" data-vz-layers>
+          <div class="vz-c__stick">
+            <div class="vz-c__preview" data-layer="0" role="img" aria-label="Example website for a villa: the page, a phone version, a search result and an enquiry form">
+              <div class="vz-browser">
+            <div class="vz-browser__bar"><span class="vz-browser__url">yourproperty.com</span></div>
+            <div class="vz-browser__page">
+              <img class="vz-browser__img" src="assets/img/about/window-pool.webp" alt="" loading="lazy" />
+              <div class="vz-site-nav" aria-hidden="true"><b>Your brand</b><span><span>Stay</span><span>Gallery</span><span>Enquire</span></span></div>
+              <div class="vz-site-hero" aria-hidden="true"><p>Your villa, your story.</p><span class="vz-pill">Book a viewing</span></div>
+              <div class="vz-wire" aria-hidden="true">
+                <div class="vz-wire__nav"><i></i><i></i></div>
+                <i class="vz-wire__hero"></i>
+                <div class="vz-wire__copy"><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+              <div class="vz-c__phone"><div class="vz-phone" aria-hidden="true">
+            <div class="vz-phone__screen">
+              <img src="assets/img/about/window-pool.webp" alt="" loading="lazy" />
+              <div class="vz-phone__body"><b>Your villa, your story.</b><span>Pool, terrace and bright rooms, a short walk from the sea.</span></div>
+            </div>
+          </div></div>
+              <div class="vz-c__serp"><div class="vz-serp" aria-hidden="true">
+            <div class="vz-serp__query">villa with pool to rent <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" /></svg></div>
+            <div class="vz-serp__url">yourproperty.com</div>
+            <div class="vz-serp__title">Your villa, your story | Book a viewing</div>
+            <p class="vz-serp__desc">A private pool, a quiet terrace and rooms full of light. See every space, then book your stay.</p>
+            <div class="vz-serp__dim"><div class="vz-serp__url">another-listing.com</div><div class="vz-serp__title">Villas to rent in the area</div></div>
+          </div></div>
+              <div class="vz-c__enq"><div class="vz-enquiry" aria-hidden="true">
+            <b>Book a viewing</b>
+            <div class="vz-field">Name<span>Your name</span></div>
+            <div class="vz-field">Dates<span>12 to 19 June</span></div>
+            <span class="vz-pill">Send enquiry</span>
+          </div></div>
+            </div>
+          </div>
+          <div>
+            <ol class="vz-c__layers">
+              <li class="vz-layer"><span class="ring-btn" aria-hidden="true"></span><h3>Design</h3><p>Layout, type and imagery that carry your brand and the feel of the place.</p></li>
+              <li class="vz-layer"><span class="ring-btn" aria-hidden="true"></span><h3>Development</h3><p>A responsive build that works as well on a phone as on a desktop.</p></li>
+              <li class="vz-layer"><span class="ring-btn" aria-hidden="true"></span><h3>SEO and content</h3><p>Clear structure and relevant content, so the right people find you.</p></li>
+              <li class="vz-layer"><span class="ring-btn" aria-hidden="true"></span><h3>Enquiries</h3><p>A short, seamless path from first look to booking a viewing.</p></li>
+            </ol>
+            <a data-reveal href="#web" class="cta-link"><span class="cta-link-label">Plan your website</span><svg class="cta-link-arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h25M21 1l4 4-4 4" /></svg></a>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -160,5 +205,6 @@
   <script src="assets/js/film.js?v=7" defer></script>
   <script src="assets/js/scroll-dot.js" defer></script>
   <script src="assets/js/motion.js?v=7" defer></script>
+  <script src="assets/js/vision.js?v=1" defer></script>
 </body>
 </html>
