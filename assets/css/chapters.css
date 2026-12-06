@@ -4,7 +4,7 @@
    The ring is recoloured for black (ring.js reads --ring-page / --ring-gl-ink / --ring-dot). */
 
 :root {
-  --room: #121010;
+  --room: #292722;
   --fade: 420px;    /* length of each white/black fade */
   --reach-t: 220px; /* the top fade starts this far up, under the end of the film section */
   --reach-b: 80px;  /* the bottom fade ends this far down, under the start of web design */
@@ -35,28 +35,28 @@
   width: 100vw;
   transform: translateX(-50%);
   background: linear-gradient(to bottom,
-    #fff 0,
-    color-mix(in srgb, var(--room) 2.8%, #fff) calc(var(--fade) * 0.1),
-    color-mix(in srgb, var(--room) 10.4%, #fff) calc(var(--fade) * 0.2),
-    color-mix(in srgb, var(--room) 21.6%, #fff) calc(var(--fade) * 0.3),
-    color-mix(in srgb, var(--room) 35.2%, #fff) calc(var(--fade) * 0.4),
-    color-mix(in srgb, var(--room) 50%, #fff) calc(var(--fade) * 0.5),
-    color-mix(in srgb, var(--room) 64.8%, #fff) calc(var(--fade) * 0.6),
-    color-mix(in srgb, var(--room) 78.4%, #fff) calc(var(--fade) * 0.7),
-    color-mix(in srgb, var(--room) 89.6%, #fff) calc(var(--fade) * 0.8),
-    color-mix(in srgb, var(--room) 97.2%, #fff) calc(var(--fade) * 0.9),
+    #F9F9F7 0,
+    color-mix(in srgb, var(--room) 2.8%, #F9F9F7) calc(var(--fade) * 0.1),
+    color-mix(in srgb, var(--room) 10.4%, #F9F9F7) calc(var(--fade) * 0.2),
+    color-mix(in srgb, var(--room) 21.6%, #F9F9F7) calc(var(--fade) * 0.3),
+    color-mix(in srgb, var(--room) 35.2%, #F9F9F7) calc(var(--fade) * 0.4),
+    color-mix(in srgb, var(--room) 50%, #F9F9F7) calc(var(--fade) * 0.5),
+    color-mix(in srgb, var(--room) 64.8%, #F9F9F7) calc(var(--fade) * 0.6),
+    color-mix(in srgb, var(--room) 78.4%, #F9F9F7) calc(var(--fade) * 0.7),
+    color-mix(in srgb, var(--room) 89.6%, #F9F9F7) calc(var(--fade) * 0.8),
+    color-mix(in srgb, var(--room) 97.2%, #F9F9F7) calc(var(--fade) * 0.9),
     var(--room) var(--fade),
     var(--room) calc(100% - var(--fade)),
-    color-mix(in srgb, var(--room) 97.2%, #fff) calc(100% - var(--fade) * 0.9),
-    color-mix(in srgb, var(--room) 89.6%, #fff) calc(100% - var(--fade) * 0.8),
-    color-mix(in srgb, var(--room) 78.4%, #fff) calc(100% - var(--fade) * 0.7),
-    color-mix(in srgb, var(--room) 64.8%, #fff) calc(100% - var(--fade) * 0.6),
-    color-mix(in srgb, var(--room) 50%, #fff) calc(100% - var(--fade) * 0.5),
-    color-mix(in srgb, var(--room) 35.2%, #fff) calc(100% - var(--fade) * 0.4),
-    color-mix(in srgb, var(--room) 21.6%, #fff) calc(100% - var(--fade) * 0.3),
-    color-mix(in srgb, var(--room) 10.4%, #fff) calc(100% - var(--fade) * 0.2),
-    color-mix(in srgb, var(--room) 2.8%, #fff) calc(100% - var(--fade) * 0.1),
-    #fff 100%);
+    color-mix(in srgb, var(--room) 97.2%, #F9F9F7) calc(100% - var(--fade) * 0.9),
+    color-mix(in srgb, var(--room) 89.6%, #F9F9F7) calc(100% - var(--fade) * 0.8),
+    color-mix(in srgb, var(--room) 78.4%, #F9F9F7) calc(100% - var(--fade) * 0.7),
+    color-mix(in srgb, var(--room) 64.8%, #F9F9F7) calc(100% - var(--fade) * 0.6),
+    color-mix(in srgb, var(--room) 50%, #F9F9F7) calc(100% - var(--fade) * 0.5),
+    color-mix(in srgb, var(--room) 35.2%, #F9F9F7) calc(100% - var(--fade) * 0.4),
+    color-mix(in srgb, var(--room) 21.6%, #F9F9F7) calc(100% - var(--fade) * 0.3),
+    color-mix(in srgb, var(--room) 10.4%, #F9F9F7) calc(100% - var(--fade) * 0.2),
+    color-mix(in srgb, var(--room) 2.8%, #F9F9F7) calc(100% - var(--fade) * 0.1),
+    #F9F9F7 100%);
   pointer-events: none;
 }
 
@@ -68,23 +68,23 @@
   padding: 24px 0 40px;
 }
 @media (min-width: 1024px) { .chapter-rule { padding: 32px 48px 56px 0; } }
-.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #3a3230; }
+.chapter-rule::before, .chapter-rule::after { content: ""; flex: 1; height: 1px; background: #45413a; }
 .chapter-rule .ring-btn { width: 34px; height: 34px; flex: none; }
 
-#photography .photo-intro p { color: #d9ccc5; }
+#photography .photo-intro p { color: #D8D0C2; }
 #photography .photo-ring {
-  --ring-page: #121010;
-  --ring-gl-ink: #f7eae4;
-  --ring-dot: #4a403c;
-  --ring-ink: #f7eae4;
-  --ring-mute: #a89a93;
+  --ring-page: #292722;
+  --ring-gl-ink: #EAE5DC;
+  --ring-dot: #4f4a41;
+  --ring-ink: #EAE5DC;
+  --ring-mute: #A69D8D;
 }
 
 /* Photography CTA inverts: cream capsule on black */
 #photography .photo-cta.cta-premium {
   background: var(--color-cream);
-  color: #121010;
-  box-shadow: inset 0 0 0 1px rgba(18, 16, 16, .12);
+  color: #292722;
+  box-shadow: inset 0 0 0 1px rgba(41, 39, 34, .12);
 }
 #photography .photo-cta.cta-premium:hover { background: #fff; }
 #photography .photo-cta.cta-premium:focus-visible { outline-color: var(--color-cream); }
