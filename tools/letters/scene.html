@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OFFSET chrome letters (Three.js)</title>
+<!--
+  Renders the OFFSET chrome letters as a transparent image for the site (replaces assets/img/offset-letters.webp).
+  Same composition as the original render: O F F S E T on a diagonal from top left to bottom right, the middle
+  letters nearest, all six in focus. Mirror chrome from a studio environment built below (no HDRI file needed).
+  Font: Belleza (OFL, Google Fonts), sheared into an italic and widened, the closest free match to the original.
+  Letter positions and sizes are traced from the original image (table T below).
+  Run: node tools/letters/render.cjs "" "$(cat tools/letters/final-params.txt)"   (writes assets/img/offset-letters-3d.webp)
+  Open in a browser with ?live to orbit it.
+-->
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
+import { Font } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const P = Object.assign({
+  w: 885 * 3, h: 690 * 3,         // output size (3x the site slot)
+  slant: 14,                      // italic slant, degrees
+  depth: 0.2, bevel: 0.035,       // extrusion and bevel (in letter heights)
+  spacing: 0.92,                  // distance between letter centres along the arc
+  arc: 0.16,                      // how far the ends fall back (arc depth)
+  roll: -33, tilt: 10, yaw: -14,  // group orientation, degrees
+  fov: 26, dist: 9.2,
+  rough: 0.045, turn: 0.35, drop: 0, bevelw: 0.7, scale: 1, wide: 1, bumps: 0, bump: 1.3, ox: 0, oy: 0,
+}, Object.fromEntries(new URLSearchParams(location.search).entries().map(([k, v]) => [k, isNaN(+v) ? v : +v])));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(P.w, P.h);
+renderer.setClearColor(0x000000, 0);
+if (P.bg) renderer.setClearColor(new THREE.Color('#' + P.bg), 1); // previews only: ?bg=F9F9F7
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = P.exp || 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.append(renderer.domElement);
+
+// ---------- Studio environment for mirror chrome: bright sky, dark horizon bands, soft boxes ----------
+function studio() {
+  // Warm studio for mirror chrome. Chrome shows only what it reflects, so contrast lives here:
+  // cream-white sky and soft boxes, a warm dark floor, and hard dark bands that sweep across flat faces.
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0.00, '#fffaf6');
+  grad.addColorStop(0.36, '#f3e8e1');
+  grad.addColorStop(0.47, '#b9aea7');
+  grad.addColorStop(0.50, '#2e2824');
+  grad.addColorStop(0.55, '#4a423d');
+  grad.addColorStop(0.75, '#2a2522');
+  grad.addColorStop(1.00, '#5b524c');
+  g.fillStyle = grad; g.fillRect(0, 0, 2048, 1024);
+  const soft = (x, y, w, h, col) => { const r = g.createLinearGradient(x, 0, x + w, 0); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(.2, col); r.addColorStop(.8, col); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(x, y, w, h); };
+  soft(180, 120, 300, 700, 'rgba(255,252,248,1)'); soft(1250, 100, 260, 760, 'rgba(255,250,246,1)'); soft(780, 40, 560, 200, 'rgba(255,255,255,.95)');
+  soft(560, 160, 140, 720, 'rgba(46,40,36,.85)'); soft(1580, 180, 120, 680, 'rgba(46,40,36,.85)'); soft(960, 300, 90, 500, 'rgba(46,40,36,.85)');
+  g.save(); g.translate(1024, 512); g.rotate(-0.55);
+  [[-560, 90, '#ffffff'], [-430, 70, '#2f2925'], [-250, 150, '#fff8f3'], [-60, 80, '#2f2925'], [70, 170, '#f6ede7'], [280, 90, '#2f2925'], [420, 130, '#ffffff']]
+    .forEach(([y, h, col]) => { const r = g.createLinearGradient(0, y, 0, y + h); r.addColorStop(0, col + '00'); r.addColorStop(.25, col); r.addColorStop(.75, col); r.addColorStop(1, col + '00'); g.fillStyle = r; g.fillRect(-1600, y, 3200, h); });
+  g.restore();
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromEquirectangular(studio()).texture;
+scene.environmentIntensity = P.envi || 1;  // >1 pushes highlights past white for a brighter mirror
+
+const camera = new THREE.PerspectiveCamera(P.fov, P.w / P.h, 0.1, 100);
+camera.position.set(0, 0, P.dist);
+
+// Gentle 'pillow' normal map: flat letter faces read as slightly domed, so reflections run across each stroke
+// instead of filling it with one flat tone (the main difference from the original studio render).
+function pillow() {
+  const n = 256, c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d'), img = g.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = x / n * Math.PI * 2, v = y / n * Math.PI * 2;
+    const nx = Math.sin(u) * 0.55 + Math.sin(u * 2 + v) * 0.2, ny = Math.sin(v) * 0.55 + Math.cos(u + v * 2) * 0.2;
+    const len = Math.hypot(nx, ny, 1), i = (y * n + x) * 4;
+    img.data[i] = (nx / len * 0.5 + 0.5) * 255; img.data[i + 1] = (ny / len * 0.5 + 0.5) * 255; img.data[i + 2] = (1 / len * 0.5 + 0.5) * 255; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(P.bump, P.bump);
+  return t;
+}
+const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(P.tint ? '#' + P.tint : '#ffffff'), metalness: 1, roughness: P.rough, clearcoat: P.coat ?? 0.6, clearcoatRoughness: 0.02,
+  normalMap: P.bumps ? pillow() : null, normalScale: new THREE.Vector2(P.bumps, P.bumps) });
+
+new TTFLoader().load('./' + (P.font || 'Belleza-Regular') + '.ttf', (json) => {
+  const font = new Font(json);
+  const word = 'OFFSET';
+  const group = new THREE.Group();
+  const shear = new THREE.Matrix4().set(1, Math.tan(P.slant * Math.PI / 180), 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  const n = word.length, mid = (n - 1) / 2;
+  [...word].forEach((ch, i) => {
+    const geo = new TextGeometry(ch, { font, size: 1, depth: P.depth, curveSegments: 32, bevelEnabled: true, bevelThickness: P.bevel, bevelSize: P.bevel * P.bevelw, bevelSegments: 10 });
+    geo.center();
+    geo.applyMatrix4(shear);
+    geo.scale(P.wide, 1, 1);
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat);
+    // Composition traced from the original render: screen centre (px on an 885 x 690 frame) and
+    // apparent letter height (px), which sets each letter's distance from the camera.
+    const T = [[115, 95, 150, -24], [195, 175, 205, -16], [330, 270, 305, -6], [500, 395, 290, 6], [655, 545, 250, 16], [765, 650, 185, 24]][i];
+    const tanH = Math.tan(P.fov * Math.PI / 360);
+    const d = 690 / (2 * tanH * T[2] * P.scale);
+    const ndcX = (T[0] / 885) * 2 - 1, ndcY = 1 - (T[1] / 690) * 2;
+    const x = ndcX * d * tanH * (885 / 690), y = ndcY * d * tanH;
+    m.position.set(x, y, P.dist - d);           // camera sits at z = dist looking down -z
+    m.rotation.set(0, T[3] * P.turn * Math.PI / 180, P.roll * Math.PI / 180); // ends turn away from the camera
+    group.add(m);
+  });
+
+  group.position.set(P.ox, P.oy, 0);
+  scene.add(group);
+
+  if ('live' in P) {
+    const controls = new OrbitControls(camera, renderer.domElement);
+    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  } else {
+    renderer.render(scene, camera);
+    window.__png = renderer.domElement.toDataURL('image/png');
+    window.__done = true;
+  }
+});
+</script>
+</body>
+</html>

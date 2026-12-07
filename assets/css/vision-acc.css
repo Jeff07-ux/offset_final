@@ -1,0 +1,132 @@
+/* Web design section, "Your vision. Online." (index.html), ported from luxe-ui-ux-pro-max-b.
+   Left: title, lead and an accordion of the four layers we build. Right: one framed picture per
+   layer, each a different photograph with the piece of the site that layer delivers on top of it
+   (Design: the site hero, Development: the phone version, SEO: a search result, Enquiries: the form).
+   With a mouse, a layer opens on hover and closes when the pointer leaves it (assets/js/vision-acc.js);
+   on touch and keyboard it opens on tap or Enter. Uses the .vz tokens and mock cards from
+   vision-variants.css. Corner rule from that file: frames 6px, buttons full pill. */
+
+:root { interpolate-size: allow-keywords; } /* lets the accordion animate to height: auto */
+
+.vz-acc { padding: 72px 24px 88px; }
+@media (min-width: 640px) { .vz-acc { padding: 88px 40px 104px; } }
+@media (min-width: 1024px) { .vz-acc { padding: 120px 112px 140px 64px; } }
+
+.vz-acc__grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1024px) {
+  .vz-acc__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 7vw, 120px); }
+}
+.vz-acc .vz-lead { margin-top: 24px; max-width: 44ch; }
+
+/* Accordion */
+.vz-acc__list { margin-top: 40px; border-top: 1px solid var(--hair); }
+.vz-acc__list details { border-bottom: 1px solid var(--hair); }
+.vz-acc__list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 24px/1.14 var(--font-serif);
+  letter-spacing: -.01em;
+  transition: color .4s var(--ease);
+}
+@media (min-width: 1024px) { .vz-acc__list summary { font-size: 28px; } }
+.vz-acc__list summary::-webkit-details-marker { display: none; }
+/* Plus that turns into a cross when open */
+.vz-acc__list summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 12px no-repeat;
+  transition: transform .45s var(--ease);
+}
+.vz-acc__list details[open] summary::after { transform: rotate(45deg); }
+.vz-acc__list summary:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+/* Closed rows step back so the open one leads */
+.vz-acc__list:has(details[open]) details:not([open]) summary { color: var(--mute); }
+
+.vz-acc__list details p { max-width: 40ch; padding-bottom: 24px; font-size: 15px; line-height: 1.55; color: var(--soft); }
+@media (min-width: 1024px) { .vz-acc__list details p { font-size: 17px; } }
+
+/* Smooth open and close where the browser supports animating details content */
+.vz-acc__list details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size .5s var(--ease), opacity .4s var(--ease), content-visibility .5s allow-discrete;
+}
+.vz-acc__list details[open]::details-content { block-size: auto; opacity: 1; }
+
+.vz-acc .cta-link { margin: 40px 0 0; }
+
+/* Picture frame: four panels stacked, the active one fades in */
+.vz-acc__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--cream);
+  container-type: inline-size;
+}
+.vz-acc__panel { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s var(--ease); }
+.vz-acc__panel.is-active { opacity: 1; }
+.vz-acc__panel > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.4s var(--ease); }
+.vz-acc__panel.is-active > img { transform: none; }
+
+/* The card on each picture rises in when its panel becomes active */
+.vz-acc__card { position: absolute; z-index: 1; opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease) .15s, transform .8s var(--ease) .15s; }
+.vz-acc__panel.is-active .vz-acc__card { opacity: 1; transform: none; }
+
+/* 1 Design: the photograph becomes the site's hero */
+.vz-acc__panel--design::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(20, 16, 14, .4), transparent 24%),
+    linear-gradient(to top, rgba(20, 16, 14, .58), transparent 50%);
+  pointer-events: none;
+}
+.vz-acc__panel--design .vz-site-nav { z-index: 2; font-size: clamp(9px, 2.3cqi, 13px); }
+.vz-acc__panel--design .vz-site-hero { z-index: 2; bottom: 6%; }
+.vz-acc__panel--design .vz-site-hero p { font-size: clamp(26px, 9cqi, 52px); }
+.vz-acc__panel--design .vz-pill { font-size: clamp(10px, 2.3cqi, 13px); }
+
+/* 2 Development: the same site on a phone */
+.vz-acc__panel--dev .vz-acc__card { right: 7%; bottom: 6%; width: 36%; }
+.vz-acc__panel--dev .vz-phone { width: 100%; padding: 5px; border-radius: 22px; }
+.vz-acc__panel--dev .vz-phone__screen { border-radius: 18px; }
+.vz-acc__panel--dev .vz-phone__body { padding: 9px; gap: 4px; }
+.vz-acc__panel--dev .vz-phone__body b { font-size: clamp(11px, 3cqi, 17px); }
+.vz-acc__panel--dev .vz-phone__body span { font-size: clamp(7px, 1.7cqi, 10px); }
+
+/* 3 SEO and content: found in a search */
+.vz-acc__panel--seo .vz-acc__card { left: 7%; right: 7%; bottom: 6%; }
+.vz-acc__panel--seo .vz-serp__title { font-size: clamp(14px, 3.4cqi, 19px); }
+
+/* 4 Enquiries: the booking form */
+.vz-acc__panel--enq .vz-acc__card { right: 7%; bottom: 6%; width: 58%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-acc__panel, .vz-acc__panel > img, .vz-acc__card, .vz-acc__list details::details-content { transition: none; }
+  .vz-acc__panel > img, .vz-acc__card { transform: none; }
+}
+
+/* Phones and tablets: one column, picture between the lead and the list so a tapped layer and its
+   picture are on screen together. */
+@media (max-width: 1023px) {
+  .vz-acc__grid { gap: 0; }
+  .vz-acc__copy { display: contents; }
+  .vz-acc__copy > h2 { order: 1; }
+  .vz-acc .vz-lead { order: 2; }
+  .vz-acc__media { order: 3; margin-top: 32px; }
+  .vz-acc__list { order: 4; margin-top: 24px; }
+  .vz-acc .cta-link { order: 5; }
+}
+.vz-acc__panel--dev .vz-phone__body .vz-pill { justify-self: start; margin-top: 6px; padding: .6em 1.1em; background: var(--ink); color: #fff; font-size: clamp(7px, 1.7cqi, 10px); }

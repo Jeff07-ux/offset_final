@@ -1,0 +1,20 @@
+/* Photography section (index.html), matching the luxe variants: a larger "Photography" title with its
+   paragraph and call to action underneath, and the ring of prints on the right. Loaded after ring.css,
+   whose side-by-side .photo-intro rules this replaces. Stacks on phones and tablets. */
+
+.photo-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+
+.photo-split .photo-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.photo-split .photo-intro h2 { font-size: clamp(52px, 5.6vw, 88px); }
+.photo-split .photo-intro p { max-width: 420px; position: static; top: auto; }
+.photo-split .photo-cta { margin: 8px 0 0; }
+
+@media (min-width: 1024px) {
+  /* Left column keeps its earlier width (5 of 12 parts after the old gap). The ring gets the rest:
+     a smaller gap, and it runs 32px into the section's right padding (64px, lg:px-16), clear of the scroll line. */
+  .photo-split {
+    grid-template-columns: calc((100% - clamp(32px, 4vw, 72px)) * 5 / 12) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .photo-split .photo-ring { aspect-ratio: 5 / 4; min-height: 560px; margin-top: 0; width: auto; margin-right: -32px; }
+}

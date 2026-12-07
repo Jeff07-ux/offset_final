@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<script>document.documentElement.classList.add('js')</script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OFFSET (design-taste-frontend B: Full-bleed media) | Film, Photography &amp; Web Design for Real Estate</title>
+  <meta name="description" content="OFFSET is a creative agency bringing together film production, photography and web design for real estate and hospitality brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="assets/css/ring.css?v=12" />
+  <link rel="stylesheet" href="assets/css/luxe/base.css?v=1" />
+  <style>
+    /* Film Production stays exactly as approved: its original typeface and rhythm */
+    .lx #film { font-family: var(--font-sans); letter-spacing: normal; line-height: 1.5; }
+    .lx .lx-film { padding-block: calc(var(--lx-section) * .5) 0; }
+
+    .tb-hero { padding: 12px; }
+    .tb-hero__stage { position: relative; isolation: isolate; min-height: calc(100dvh - 24px); border-radius: var(--lx-radius); overflow: hidden; display: grid; align-content: end; color: var(--lx-bg); }
+    .tb-hero__stage > img { position: absolute; inset: 0; z-index: -2; }
+    .tb-hero__stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(17,19,21,.72) 0%, rgba(17,19,21,.32) 38%, rgba(17,19,21,0) 62%); }
+    .tb-hero__bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(20px, 3vw, 40px); }
+    .tb-hero__mark { width: 132px; filter: drop-shadow(0 6px 14px rgba(17,19,21,.35)); }
+    .tb-hero__bar nav { display: flex; gap: 24px; padding: 10px 22px; border-radius: 980px; background: rgba(17,19,21,.38); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .tb-hero__bar nav a { color: var(--lx-bg); text-decoration: none; font-size: 14px; opacity: .9; }
+    .tb-hero__bar nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .tb-hero__copy { display: grid; gap: 24px; padding: clamp(28px, 4vw, 64px); max-width: 980px; }
+    .tb-hero__copy .lx-hero-title { color: var(--lx-bg); font-size: clamp(40px, 5.4vw, 84px); max-width: 15ch; }
+    .tb-hero__copy .lx-intro { color: rgba(249,249,247,.86); max-width: 44ch; }
+    .tb-hero__copy .lx-link { color: var(--lx-bg); }
+    @media (max-width: 720px) { .tb-hero__bar nav { display: none; } }
+    .tb-vz__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px; }
+    .tb-vz__top > div:first-child { display: grid; gap: 24px; max-width: 680px; justify-items: start; }
+    .tb-vz__nav { display: flex; gap: 12px; }
+    .tb-vz__nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--lx-surface); color: var(--lx-ink); display: grid; place-items: center; cursor: pointer; transition: background-color .3s; }
+    .tb-vz__nav button:hover:not(:disabled) { background: var(--lx-silver); }
+    .tb-vz__nav button:disabled { opacity: .4; cursor: default; }
+    .tb-vz__nav svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .tb-rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 400px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--lx-gutter); scroll-padding-inline: var(--lx-gutter); padding-bottom: 8px; }
+    .tb-rail::-webkit-scrollbar { display: none; }
+    .tb-card { scroll-snap-align: start; display: grid; gap: 20px; align-content: start; }
+    .tb-card .lx-frame { aspect-ratio: 4 / 5; }
+    .tb-card .lx-body { margin-top: -10px; }
+    @media (min-width: 1440px) { .tb-rail { padding-inline: calc((100vw - 1440px) / 2 + var(--lx-gutter)); } }
+  </style>
+</head>
+<body class="lx font-sans overflow-x-hidden tb">
+  <header class="tb-hero" aria-label="About OFFSET">
+    <div class="tb-hero__stage">
+      <img class="lx-img" src="assets/img/luxe/photo-01.webp" alt="Terracotta villa roof terrace with potted plants under a clear sky" fetchpriority="high" />
+      <div class="tb-hero__bar">
+        <h1 data-intro="0"><span class="sr-only">OFFSET</span><img src="assets/img/offset-letters-3d.webp" alt="" class="select-none tb-hero__mark" width="2655" height="2070" /></h1>
+        <nav aria-label="Sections"><a href="#film">Film</a><a href="#photography">Photography</a><a href="#web">Web design</a></nav>
+      </div>
+      <div class="tb-hero__copy">
+        <p data-intro="1" class="lx-hero-title">We aim to help your business thrive in the real estate market.</p>
+        <p data-intro="2" class="lx-intro">We are a creative agency bringing together film production, photography and web design to give real estate and hospitality brands a stronger digital presence.</p>
+        <div data-intro="3"><div class="lx-ctas"><a class="lx-btn lx-btn--light" href="#film">Explore our work</a><a class="lx-link" href="#web">Plan your website <svg viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" /></svg></a></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="relative mx-auto max-w-[1440px]">
+    <!-- SERVICES STRIP: a plain-text band that scrolls sideways non-stop, never pauses (the second list is a copy for the loop) -->
+    <div role="region" aria-label="Services" class="services-band relative border-t border-[#e6d6cf] py-5 text-[11px] font-medium uppercase tracking-[0.28em] text-ink lg:text-[13px]">
+      <div class="services-track">
+        <ul class="services-list">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+        <ul class="services-list" aria-hidden="true">
+          <li>Film Production</li>
+          <li aria-hidden="true">/</li>
+          <li>Photography</li>
+          <li aria-hidden="true">/</li>
+          <li>Web Design</li>
+          <li aria-hidden="true">/</li>
+          <li>SEO</li>
+          <li aria-hidden="true">/</li>
+          <li>Visibility</li>
+          <li aria-hidden="true">/</li>
+          <li>Branding</li>
+          <li aria-hidden="true">/</li>
+          <li>Design</li>
+          <li aria-hidden="true">/</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="lx-film relative mx-auto max-w-[1440px]">
+      <!-- FILM PRODUCTION -->
+      <section id="film" class="grid gap-8 px-6 pt-6 sm:px-10 lg:grid-cols-[minmax(0,500px)_1fr] lg:gap-16 lg:px-16 lg:pr-28">
+        <div data-wipe="up" class="relative order-2 overflow-hidden lg:order-1" data-film>
+          <video class="film-video film-video--vertical" src="assets/video/exterior-interior.mp4" poster="assets/video/exterior-interior-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Exterior and interior film: a villa by its pool, then its bright living rooms"></video>
+        </div>
+
+        <div class="film-body order-1 lg:order-2">
+          <h2 data-light class="font-serif text-[25px] uppercase leading-none tracking-[0.12em] sm:text-[40px] sm:tracking-[0.18em] lg:text-[48px]">Film Production</h2>
+          <p data-reveal class="mt-5 max-w-[540px] text-[15px] leading-[1.5] lg:text-[17px]">
+            We turn spaces, details and atmosphere into distinctive films through cinematic property tours, brand storytelling and social-first edits.
+          </p>
+          <div data-wipe="left" class="film-frame relative mt-6 overflow-hidden" data-film>
+            <video class="film-video" src="assets/video/offset-wresort.mp4" poster="assets/video/offset-wresort-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="OFFSET and W Resort film: a villa, its pool, interiors and terraces"></video>
+          </div>
+        </div>
+        <!-- Own grid row on desktop, so the vertical film on the left ends right at this link's top edge (ring.css) -->
+        <a data-reveal href="#film" class="film-cta order-1 mt-6 flex items-center justify-center gap-4 font-serif text-xl italic lg:text-[26px]">
+          Click <span class="ring-btn inline-block size-8 rounded-full lg:size-9"></span> for more
+        </a>
+      </section>
+    </div>
+
+      <!-- PHOTOGRAPHY: ring on the right, larger title with its paragraph underneath -->
+      <section id="photography" class="lx-photo photo-section" aria-labelledby="photo-title">
+        <div class="lx-wrap lx-photo__grid">
+          <div class="lx-photo__copy">
+            <h2 id="photo-title" data-light class="lx-photo__title">Photography</h2>
+            <p data-reveal class="lx-intro lx-photo__lead">Carefully composed images that reveal the character of a space, from architecture and interiors to the details that make it distinctive.</p>
+            <a data-reveal class="lx-btn lx-btn--ghost" href="#photography">See more photos</a>
+          </div>
+          <div data-reveal="scale" class="photo-ring" data-ring-gallery>
+            <canvas class="ring-canvas" tabindex="0" aria-label="A ring of photographs. Scroll sideways or drag to turn it, left and right arrows turn it, Enter opens the front photograph in the gallery."></canvas>
+            <div class="ring-numbers" aria-hidden="true"></div>
+            <button type="button" class="ring-front-view">Front view</button>
+            <p class="ring-caption" aria-live="polite"><span class="ring-count"></span><span class="ring-mask"><span class="ring-title"></span></span></p>
+          </div>
+        </div>
+        <!-- Previous CSS carousel: hidden. ring.js shows it again only if WebGL2 is unavailable. -->
+        <div hidden data-reveal="scale" class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photography gallery. Scroll, drag or use arrow keys to rotate.">
+          <div class="carousel-ring" data-ring>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Brass pendant lights over a burnt-orange wall" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Arched living room" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Garden terrace" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Courtyard arch with palms" draggable="false" /></figure>
+            <figure class="carousel-item"><img class="bw" src="assets/img/photo-3-bw.webp" alt="" draggable="false" /><img class="color" src="assets/img/photo-3.webp" alt="Moroccan salon with lanterns" draggable="false" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="web" class="lx-section" aria-labelledby="web-title" data-lx-rail>
+        <div class="lx-wrap tb-vz__top">
+          <div>
+            <h2 id="web-title" data-words class="lx-h2">Your vision. Online.</h2>
+            <p data-reveal class="lx-intro">We create distinctive websites that bring your brand, content and customer experience together. From thoughtful design and responsive development to SEO-focused structure, relevant content and seamless enquiry journeys, every detail helps your business be found, understood and remembered.</p>
+            <a data-reveal class="lx-btn" href="#web">Plan your website</a>
+          </div>
+          <div class="tb-vz__nav">
+            <button type="button" data-rail-prev aria-label="Previous layer"><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5 1.5 7.5l6 6" /></svg></button>
+            <button type="button" data-rail-next aria-label="Next layer"><svg viewBox="0 0 9 15" aria-hidden="true"><path d="m1.5 1.5 6 6-6 6" /></svg></button>
+          </div>
+        </div>
+        <ol class="tb-rail" data-rail-track aria-label="What every website includes">
+          <li class="tb-card" data-lx-in="0"><div class="lx-frame"><img class="lx-img" src="assets/img/luxe/photo-06.webp" alt="Living room with a blue abstract painting and soft armchairs" loading="lazy" /></div><h3 class="lx-h3">Design</h3><p class="lx-body">Layout, type and imagery that carry your brand and the feel of the place.</p></li>
+          <li class="tb-card" data-lx-in="1"><div class="lx-frame"><img class="lx-img" src="assets/img/luxe/photo-07.webp" alt="Tall black-framed glass doors opening onto a turquoise pool" loading="lazy" /></div><h3 class="lx-h3">Development</h3><p class="lx-body">A responsive build that works as well on a phone as on a desktop.</p></li>
+          <li class="tb-card" data-lx-in="2"><div class="lx-frame"><img class="lx-img" src="assets/img/luxe/photo-05.webp" alt="Courtyard pool between stone walls and climbing plants" loading="lazy" /></div><h3 class="lx-h3">SEO and content</h3><p class="lx-body">Clear structure and relevant content, so the right people find you.</p></li>
+          <li class="tb-card" data-lx-in="3"><div class="lx-frame"><img class="lx-img" src="assets/img/luxe/photo-08.webp" alt="Breakfast tray with fruit and orange juice on a grey bed" loading="lazy" /></div><h3 class="lx-h3">Enquiries</h3><p class="lx-body">A short, seamless path from first look to booking a viewing.</p></li>
+        </ol>
+      </section>
+  </main>
+
+  <footer class="lx-foot">
+    <div class="lx-wrap">
+      <span class="lx-caption">OFFSET. Film, photography and web design for real estate and hospitality.</span>
+      <nav aria-label="Footer"><a href="#film">Film Production</a><a href="#photography">Photography</a><a href="#web">Web Design</a></nav>
+    </div>
+  </footer>
+  <script src="assets/js/ring.js?v=13" defer></script>
+  <script src="assets/js/film.js?v=7" defer></script>
+  <script src="assets/js/motion.js?v=7" defer></script>
+  <script src="assets/js/luxe.js?v=1" defer></script>
+</body>
+</html>

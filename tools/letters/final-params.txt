@@ -1,0 +1,1 @@
+exp=1.12&slant=18&fov=42&dist=8&scale=0.95&wide=1.14&turn=1.2&roll=-4&depth=0.16&bevel=0.035&bevelw=0.7&rough=0.03&tint=f3e9e3&bumps=0.5&bump=0.3
